@@ -1,0 +1,33 @@
+# BytwX-Desktop
+
+> Phần "nhìn" của BytwX: cấu hình XFCE, panel, wallpaper, màn hình đăng nhập LightDM.
+> Repo này **chỉ chứa cấu hình & tài nguyên** — mã nguồn công cụ nằm ở `BytwX-Tools`, patch đóng gói `.deb` nằm ở `BytwX-Packages`.
+
+## Cấu trúc
+
+```text
+BytwX-Desktop/
+├── xfce-settings/   # xfconf XML: panel, desktop, phím tắt, theme mặc định
+├── wallpaper/       # hình nền BytwX (chờ Bytw tạo/chọn)
+├── lightdm/         # slick-greeter.conf + theme màn hình đăng nhập
+├── themes/          # bản patch theme — CHỈ khi đổi màu/logo (bản gốc cài từ APT)
+├── icons/           # bản patch icon — như trên
+└── vendor/          # bản clone gốc linuxmint/* (gitignored — KHÔNG commit)
+```
+
+## Nguồn tham chiếu (thư mục `vendor/`)
+
+| Thư mục đích | Clone gốc tham chiếu | Dùng làm gì |
+|---|---|---|
+| `xfce-settings/` | `vendor/mint-themes` | Lấy cấu hình XFCE mặc định của Mint làm điểm khởi đầu, rồi chỉnh theo BytwX |
+| `lightdm/` | `vendor/mint-l-theme`, `vendor/slick-greeter` | Theme + cấu hình màn hình đăng nhập slick-greeter |
+| `themes/`, `icons/` | `vendor/mint-themes`, `vendor/mint-y-icons` | Chỉ chạm khi đổi màu/logo — v0.x cài bản gốc từ kho APT |
+
+- `vendor/` chứa các bản clone `--depth 1` từ `github.com/linuxmint/*`, **bị gitignore** để giữ repo nhẹ (ràng buộc số 10 của `agents.md`).
+- Cập nhật bản gốc: `git -C vendor/mint-themes pull` (tương tự với repo khác).
+
+## Quy trình đề xuất
+
+1. Boot ISO v0.1 trên VirtualBox → tùy chỉnh XFCE (panel, theme, wallpaper) ngay trong máy ảo.
+2. Xuất cấu hình từ `~/.config/xfce4/xfconf/xfce-perchannel-xml/` trong máy ảo.
+3. Copy vào `xfce-settings/` → commit → `BytwX-OS` sẽ chép vào `overlay/etc/skel/` để mọi user mới nhận giao diện BytwX.

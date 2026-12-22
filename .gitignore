@@ -1,0 +1,6 @@
+# Bản clone gốc linuxmint — chỉ dùng cục bộ, KHÔNG commit (giữ repo nhẹ)
+vendor/
+
+# File tạm
+*.log
+work/
