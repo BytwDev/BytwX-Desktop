@@ -7,13 +7,18 @@
 
 ```text
 BytwX-Desktop/
-├── xfce-settings/   # xfconf XML: panel, desktop, phím tắt, theme mặc định
+├── xfce-settings/   # BẢN SAO của ~/.config — khi build chép thẳng vào /etc/skel/.config
+│   └── xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml   # layout panel BytwX (đã có)
 ├── wallpaper/       # hình nền BytwX (chờ Bytw tạo/chọn)
-├── lightdm/         # slick-greeter.conf + theme màn hình đăng nhập
+├── lightdm/         # slick-greeter.conf (đã có) + theme màn hình đăng nhập
 ├── themes/          # bản patch theme — CHỈ khi đổi màu/logo (bản gốc cài từ APT)
 ├── icons/           # bản patch icon — như trên
 └── vendor/          # bản clone gốc linuxmint/* (gitignored — KHÔNG commit)
 ```
+
+**Quy ước quan trọng:** `xfce-settings/` phản chiếu cấu trúc `~/.config` — file đặt ở
+`xfce-settings/xfce4/xfconf/...` sẽ tới đúng `~/.config/xfce4/xfconf/...` của user mới.
+Workflow tùy biến: chỉnh XFCE trong máy ảo → copy file từ `~/.config` máy ảo vào đây → commit.
 
 ## Nguồn tham chiếu (thư mục `vendor/`)
 
