@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- BytwX — layout panel mặc định (áp cho mọi user mới qua /etc/skel).
+<!-- BytwX — layout panel mặc định (áp cho user mới qua /etc/skel VÀ user live hiện có qua build.sh).
      Bố cục: menu Whisker | show desktop | cửa sổ | pager | (giãn) | systray | clock.
      Tùy biến sâu hơn sẽ làm trên máy ảo rồi export thay thế file này. -->
 <channel name="xfce4-panel" version="1.0">

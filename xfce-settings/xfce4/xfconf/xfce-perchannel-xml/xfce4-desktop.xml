@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BytwX — nền desktop mặc định (áp cho /etc/skel và user live hiện có qua build.sh).
+     Ảnh nằm ở /usr/share/backgrounds/bytwx/bytwx-wallpaper.png (build.sh chép từ wallpaper/).
+     Ghi chú kỹ thuật: xfdesktop 4.16+ đặt tên monitor theo đầu ra thật (Virtual1, HDMI-1, ...)
+     và tự migrate từ khóa cũ screen0/monitorN/image-path sang monitor<ten>/workspace0/last-image.
+     Vì vậy file giữ CẢ HAI kiểu khóa cho monitor0..monitor3:
+       - image-path / image-style / image-show  (kiểu cũ, dùng để migrate)
+       - workspace0/last-image, ...             (kiểu mới, dùng khi tên monitor trùng khóa)
+     image-style=5 là "Zoomed" (lấp đầy màn hình, giữ tỉ lệ ảnh). -->
+<channel name="xfce4-desktop" version="1.0">
+  <property name="backdrop" type="empty">
+    <property name="screen0" type="empty">
+      <property name="monitor0" type="empty">
+        <property name="image-path" type="string" value="/usr/share/backgrounds/bytwx/bytwx-wallpaper.png"/>
+        <property name="image-style" type="int" value="5"/>
+        <property name="image-show" type="bool" value="true"/>
+        <property name="workspace0" type="empty">
+          <property name="last-image" type="string" value="/usr/share/backgrounds/bytwx/bytwx-wallpaper.png"/>
+          <property name="last-single-image" type="string" value="/usr/share/backgrounds/bytwx/bytwx-wallpaper.png"/>
+          <property name="image-style" type="int" value="5"/>
+          <property name="color-style" type="int" value="0"/>
+          <property name="backdrop-cycle-enable" type="bool" value="false"/>
+        </property>
+      </property>
+      <property name="monitor1" type="empty">
+        <property name="image-path" type="string" value="/usr/share/backgrounds/bytwx/bytwx-wallpaper.png"/>
+        <property name="image-style" type="int" value="5"/>
+        <property name="image-show" type="bool" value="true"/>
+        <property name="workspace0" type="empty">
+          <property name="last-image" type="string" value="/usr/share/backgrounds/bytwx/bytwx-wallpaper.png"/>
+          <property name="last-single-image" type="string" value="/usr/share/backgrounds/bytwx/bytwx-wallpaper.png"/>
+          <property name="image-style" type="int" value="5"/>
+          <property name="color-style" type="int" value="0"/>
+          <property name="backdrop-cycle-enable" type="bool" value="false"/>
+        </property>
+      </property>
+      <property name="monitor2" type="empty">
+        <property name="image-path" type="string" value="/usr/share/backgrounds/bytwx/bytwx-wallpaper.png"/>
+        <property name="image-style" type="int" value="5"/>
+        <property name="image-show" type="bool" value="true"/>
+        <property name="workspace0" type="empty">
+          <property name="last-image" type="string" value="/usr/share/backgrounds/bytwx/bytwx-wallpaper.png"/>
+          <property name="last-single-image" type="string" value="/usr/share/backgrounds/bytwx/bytwx-wallpaper.png"/>
+          <property name="image-style" type="int" value="5"/>
+          <property name="color-style" type="int" value="0"/>
+          <property name="backdrop-cycle-enable" type="bool" value="false"/>
+        </property>
+      </property>
+      <property name="monitor3" type="empty">
+        <property name="image-path" type="string" value="/usr/share/backgrounds/bytwx/bytwx-wallpaper.png"/>
+        <property name="image-style" type="int" value="5"/>
+        <property name="image-show" type="bool" value="true"/>
+        <property name="workspace0" type="empty">
+          <property name="last-image" type="string" value="/usr/share/backgrounds/bytwx/bytwx-wallpaper.png"/>
+          <property name="last-single-image" type="string" value="/usr/share/backgrounds/bytwx/bytwx-wallpaper.png"/>
+          <property name="image-style" type="int" value="5"/>
+          <property name="color-style" type="int" value="0"/>
+          <property name="backdrop-cycle-enable" type="bool" value="false"/>
+        </property>
+      </property>
+    </property>
+  </property>
+</channel>

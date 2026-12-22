@@ -7,8 +7,10 @@
 
 ```text
 BytwX-Desktop/
-├── xfce-settings/   # BẢN SAO của ~/.config — khi build chép thẳng vào /etc/skel/.config
-│   └── xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml   # layout panel BytwX (đã có)
+├── xfce-settings/   # BẢN SAO của ~/.config — khi build chép vào /etc/skel/.config VÀ ~/.config của user live đã có trong squashfs
+│   └── xfce4/xfconf/xfce-perchannel-xml/
+│       ├── xfce4-panel.xml     # layout panel BytwX + icon nút Whisker 'bytwx-logo'
+│       └── xfce4-desktop.xml   # nền desktop mặc định = bytwx-wallpaper.png (Zoomed, monitor0..3)
 ├── branding/logo/   # logo BytwX gốc + PNG nền trong 32-1024px (chép vào /usr/share/backgrounds/bytwx)
 ├── wallpaper/       # bytwx-wallpaper.png 1920x1080 (desktop + màn hình đăng nhập)
 ├── lightdm/         # slick-greeter.conf (đã trỏ logo + wallpaper BytwX)
@@ -18,8 +20,14 @@ BytwX-Desktop/
 ```
 
 **Quy ước quan trọng:** `xfce-settings/` phản chiếu cấu trúc `~/.config` — file đặt ở
-`xfce-settings/xfce4/xfconf/...` sẽ tới đúng `~/.config/xfce4/xfconf/...` của user mới.
+`xfce-settings/xfce4/xfconf/...` sẽ tới đúng `~/.config/xfce4/xfconf/...` của:
+- user mới tạo sau này (qua `/etc/skel/.config`);
+- user live đã có sẵn trong squashfs của ISO Mint (vd `/home/mint`) — `build.sh` chép đè
+  và `chown` về đúng chủ của home đó, để phiên LIVE cũng dùng panel + nền BytwX ngay.
+
 Workflow tùy biến: chỉnh XFCE trong máy ảo → copy file từ `~/.config` máy ảo vào đây → commit.
+Lưu ý: file `xfce4-panel.xml` và `xfce4-desktop.xml` thay thế toàn bộ cấu hình cùng tên của user
+hiện có (không merge từng khóa), nên khi thêm tùy biến mới hãy giữ lại các khóa đang có.
 
 ## Nguồn tham chiếu (thư mục `vendor/`)
 
