@@ -26,6 +26,7 @@ BytwX-Desktop/
 
 - `vendor/` chứa các bản clone `--depth 1` từ `github.com/linuxmint/*`, **bị gitignore** để giữ repo nhẹ (ràng buộc số 10 của `agents.md`).
 - Cập nhật bản gốc: `git -C vendor/mint-themes pull` (tương tự với repo khác).
+- **CẢNH BÁO Windows:** bộ icon (`mint-y-icons`, `mint-x-icons`...) có nhiều cặp file trùng tên khác nhau về CHỮ HOA/thường (`Blender.png` vs `blender.png`) — trên Windows chỉ còn 1 file trong mỗi cặp. Vì vậy **không bao giờ build/đóng gói icon từ thư mục `vendor/` trên Windows** — mọi patch icon phải build trên Linux/Actions (qua `BytwX-Packages`).
 
 ## Quy trình đề xuất
 
