@@ -22,6 +22,7 @@ BytwX-Desktop/
 | `xfce-settings/` | `vendor/mint-themes` | Lấy cấu hình XFCE mặc định của Mint làm điểm khởi đầu, rồi chỉnh theo BytwX |
 | `lightdm/` | `vendor/mint-l-theme`, `vendor/slick-greeter` | Theme + cấu hình màn hình đăng nhập slick-greeter |
 | `themes/`, `icons/` | `vendor/mint-themes`, `vendor/mint-y-icons` | Chỉ chạm khi đổi màu/logo — v0.x cài bản gốc từ kho APT |
+| `themes/`, `icons/` (bổ sung) | `vendor/mint-x-icons`, `vendor/mint-l-icons`, `vendor/mint-cursor-themes` | Icon Mint-X/Mint-L + theme con trỏ — tải sẵn để đối chiếu khi rebrand |
 
 - `vendor/` chứa các bản clone `--depth 1` từ `github.com/linuxmint/*`, **bị gitignore** để giữ repo nhẹ (ràng buộc số 10 của `agents.md`).
 - Cập nhật bản gốc: `git -C vendor/mint-themes pull` (tương tự với repo khác).
