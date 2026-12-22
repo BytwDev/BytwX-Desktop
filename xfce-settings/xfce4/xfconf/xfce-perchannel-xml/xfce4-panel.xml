@@ -22,7 +22,10 @@
     </property>
   </property>
   <property name="plugins" type="empty">
-    <property name="plugin-1" type="string" value="whiskermenu"/>
+    <property name="plugin-1" type="string" value="whiskermenu">
+      <!-- Logo BytwX làm nút menu: icon 'bytwx-logo' cài trong hicolor (icons/hicolor/*/apps) -->
+      <property name="button-icon" type="string" value="bytwx-logo"/>
+    </property>
     <property name="plugin-2" type="string" value="showdesktop"/>
     <property name="plugin-3" type="string" value="tasklist">
       <property name="grouping" type="uint" value="1"/>

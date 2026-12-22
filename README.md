@@ -9,10 +9,11 @@
 BytwX-Desktop/
 ├── xfce-settings/   # BẢN SAO của ~/.config — khi build chép thẳng vào /etc/skel/.config
 │   └── xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml   # layout panel BytwX (đã có)
-├── wallpaper/       # hình nền BytwX (chờ Bytw tạo/chọn)
-├── lightdm/         # slick-greeter.conf (đã có) + theme màn hình đăng nhập
-├── themes/          # bản patch theme — CHỈ khi đổi màu/logo (bản gốc cài từ APT)
-├── icons/           # bản patch icon — như trên
+├── branding/logo/   # logo BytwX gốc + PNG nền trong 32-1024px (chép vào /usr/share/backgrounds/bytwx)
+├── wallpaper/       # bytwx-wallpaper.png 1920x1080 (desktop + màn hình đăng nhập)
+├── lightdm/         # slick-greeter.conf (đã trỏ logo + wallpaper BytwX)
+├── themes/          # bản patch theme — CHỈ khi đổi màu (bản gốc cài từ APT)
+├── icons/           # hicolor/*/apps/bytwx-logo.png → nút menu Whisker (icon 'bytwx-logo')
 └── vendor/          # bản clone gốc linuxmint/* (gitignored — KHÔNG commit)
 ```
 
