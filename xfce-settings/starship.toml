@@ -1,0 +1,64 @@
+# BytwX — prompt Starship tông đen trắng (xám than), gọn và nhanh
+format = """
+[╭─](bold #6b7280)$username$hostname[$directory]($directory)$git_branch$git_status$cmd_duration$python$nodejs$rust$golang$docker_context
+[╰─](bold #6b7280)$character
+"""
+add_newline = true
+command_timeout = 800
+
+[username]
+style_user = "bold #f3f4f6"
+style_root = "bold #f3f4f6"
+format = "[$user]($style)"
+show_always = false
+
+[hostname]
+ssh_only = false
+format = "[@$hostname ]($style)"
+style = "#9ca3af"
+
+[directory]
+style = "bold #f3f4f6"
+truncation_length = 3
+truncate_to_repo = true
+format = "[$path]($style)[$read_only]($read_only_style) "
+read_only = " 󰌾"
+
+[git_branch]
+format = "[$symbol$branch]($style) "
+style = "#d1d5db"
+symbol = " "
+
+[git_status]
+format = "([$all_status$ahead_behind]($style) )"
+style = "#e6e6e6"
+
+[cmd_duration]
+min_time = 1500
+format = "[$duration]($style) "
+style = "#9ca3af"
+
+[character]
+success_symbol = "[❯](bold #f3f4f6)"
+error_symbol = "[❯](bold #ef4444)"
+vimcmd_symbol = "[❮](bold #f3f4f6)"
+
+[python]
+format = "[$symbol$version]($style) "
+style = "#d1d5db"
+
+[nodejs]
+format = "[$symbol$version]($style) "
+style = "#d1d5db"
+
+[rust]
+format = "[$symbol$version]($style) "
+style = "#d1d5db"
+
+[golang]
+format = "[$symbol$version]($style) "
+style = "#d1d5db"
+
+[docker_context]
+format = "[$symbol$context]($style) "
+style = "#d1d5db"

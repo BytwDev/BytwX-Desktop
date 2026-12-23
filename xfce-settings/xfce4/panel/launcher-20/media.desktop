@@ -1,0 +1,9 @@
+﻿[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Media Player
+Name[vi]=Trình phát media
+Exec=celluloid %F
+Icon=multimedia-player
+StartupNotify=true
+Terminal=false

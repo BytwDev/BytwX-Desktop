@@ -1,0 +1,9 @@
+﻿[Desktop Entry]
+Version=1.0
+Type=Application
+Name=File Manager
+Name[vi]=Trình quản lý tệp
+Exec=thunar
+Icon=system-file-manager
+StartupNotify=true
+Terminal=false

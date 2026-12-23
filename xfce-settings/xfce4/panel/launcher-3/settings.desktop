@@ -1,0 +1,9 @@
+﻿[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Settings Manager
+Name[vi]=Cài đặt
+Exec=xfce4-settings-manager
+Icon=preferences-system
+StartupNotify=true
+Terminal=false

@@ -1,0 +1,18 @@
+# BytwX 0.2 — cấu hình xfce4-terminal mặc định: nền tối, font JetBrains Mono
+[Configuration]
+FontName=JetBrains Mono 11
+FontUseSystem=FALSE
+MiscAlwaysShowTabs=FALSE
+MiscBell=FALSE
+MiscConfirmClose=TRUE
+MiscCursorBlinks=TRUE
+MiscHighlightUrls=TRUE
+MiscMenubarDefault=FALSE
+MiscToolbarDefault=FALSE
+ScrollingUnlimited=TRUE
+ScrollingLines=100000
+ColorForeground=#e6e6e6
+ColorBackground=#17181c
+ColorCursorUseDefault=FALSE
+ColorCursor=#e6e6e6
+ColorPalette=#17181c;#e05f65;#7ddc8f;#e8c46b;#6ea8fe;#c58af9;#5fd7d7;#d0d0d0;#5c6370;#ff7b86;#9ff0ad;#ffe08a;#8bbdff;#dcb0ff;#8af0f0;#ffffff

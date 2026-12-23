@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- BytwX — layout panel mặc định (áp cho user mới qua /etc/skel VÀ user live hiện có qua build.sh).
-     Bố cục: menu Whisker | show desktop | cửa sổ | pager | (giãn) | systray | clock.
-     Tùy biến sâu hơn sẽ làm trên máy ảo rồi export thay thế file này. -->
+<!-- BytwX 0.2 — panel trên + dock dưới tự ẩn (áp cho /etc/skel VÀ user live hiện có qua build.sh).
+     Panel-1 (trên): Whisker (logo bytwx-logo) | show desktop | launcher (trình duyệt, file, terminal,
+       bytwx-center, cài đặt) | tasklist | giãn | pager (1 2 3 4) | systray | clock.
+     Panel-2 (dưới): dock nổi giữa đáy, tự ẩn thông minh, chứa các app cơ bản (launcher-20).
+     Các file .desktop của launcher nằm trong ~/.config/xfce4/panel/launcher-<id>/ (xfce-settings chép sẵn). -->
 <channel name="xfce4-panel" version="1.0">
   <property name="configver" type="int" value="2"/>
   <property name="panels" type="empty">
@@ -18,6 +20,20 @@
         <value type="int" value="5"/>
         <value type="int" value="6"/>
         <value type="int" value="7"/>
+        <value type="int" value="8"/>
+      </property>
+    </property>
+    <property name="panel-2" type="empty">
+      <property name="position" type="string" value="p=10;x=0;y=0"/>
+      <property name="position-locked" type="bool" value="true"/>
+      <property name="length" type="uint" value="40"/>
+      <property name="size" type="uint" value="44"/>
+      <property name="mode" type="uint" value="0"/>
+      <property name="autohide-behavior" type="uint" value="1"/>
+      <property name="enter-opacity" type="uint" value="100"/>
+      <property name="leave-opacity" type="uint" value="100"/>
+      <property name="plugin-ids" type="array">
+        <value type="int" value="20"/>
       </property>
     </property>
   </property>
@@ -25,24 +41,57 @@
     <property name="plugin-1" type="string" value="whiskermenu">
       <!-- Logo BytwX làm nút menu: icon 'bytwx-logo' cài trong hicolor (icons/hicolor/*/apps) -->
       <property name="button-icon" type="string" value="bytwx-logo"/>
+      <property name="button-title" type="string" value="BytwX"/>
+      <property name="favorites" type="array">
+        <value type="string" value="firefox.desktop"/>
+        <value type="string" value="thunar.desktop"/>
+        <value type="string" value="xfce4-terminal.desktop"/>
+        <value type="string" value="bytwx-center.desktop"/>
+        <value type="string" value="bytwx-security.desktop"/>
+        <value type="string" value="bytwx-clean.desktop"/>
+        <value type="string" value="bytwx-info.desktop"/>
+        <value type="string" value="xfce4-settings-manager.desktop"/>
+        <value type="string" value="mintwelcome.desktop"/>
+      </property>
     </property>
     <property name="plugin-2" type="string" value="showdesktop"/>
-    <property name="plugin-3" type="string" value="tasklist">
-      <property name="grouping" type="uint" value="1"/>
+    <property name="plugin-3" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="browser.desktop"/>
+        <value type="string" value="filemanager.desktop"/>
+        <value type="string" value="terminal.desktop"/>
+        <value type="string" value="bytwx-center.desktop"/>
+        <value type="string" value="settings.desktop"/>
+      </property>
     </property>
-    <property name="plugin-4" type="string" value="pager">
-      <property name="miniature-view" type="bool" value="false"/>
+    <property name="plugin-4" type="string" value="tasklist">
+      <property name="grouping" type="uint" value="1"/>
     </property>
     <property name="plugin-5" type="string" value="separator">
       <property name="expand" type="bool" value="true"/>
       <property name="style" type="uint" value="0"/>
     </property>
-    <property name="plugin-6" type="string" value="systray">
+    <property name="plugin-6" type="string" value="pager">
+      <property name="miniature-view" type="bool" value="false"/>
+      <property name="workspace-scroll" type="bool" value="false"/>
+    </property>
+    <property name="plugin-7" type="string" value="systray">
       <property name="names-visible" type="empty"/>
     </property>
-    <property name="plugin-7" type="string" value="clock">
+    <property name="plugin-8" type="string" value="clock">
       <property name="mode" type="uint" value="2"/>
       <property name="digital-format" type="string" value="%H:%M - %d/%m"/>
+    </property>
+    <property name="plugin-20" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="browser.desktop"/>
+        <value type="string" value="filemanager.desktop"/>
+        <value type="string" value="terminal.desktop"/>
+        <value type="string" value="editor.desktop"/>
+        <value type="string" value="media.desktop"/>
+        <value type="string" value="bytwx-center.desktop"/>
+        <value type="string" value="settings.desktop"/>
+      </property>
     </property>
   </property>
 </channel>

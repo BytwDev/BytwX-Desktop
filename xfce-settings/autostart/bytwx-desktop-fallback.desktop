@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=BytwX Desktop Fallback
+Comment=Đặt lại wallpaper BytwX cho đúng tên monitor thật (XFCE 4.20)
+Exec=/usr/local/bin/bytwx-desktop-fallback
+OnlyShowIn=XFCE;
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

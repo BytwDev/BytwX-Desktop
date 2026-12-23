@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# language: bash · file: BytwX-Desktop/scripts/bytwx-desktop-fallback · target: /usr/local/bin/bytwx-desktop-fallback
+# Chạy mỗi lần đăng nhập XFCE (autostart) — "lưới an toàn" cho wallpaper:
+# XFCE 4.20 đặt tên monitor theo đầu ra thật (Virtual-1, VGA-1, HDMI-1, eDP-1...),
+# nên file xfce4-desktop.xml tĩnh không thể biết trước mọi tên. Script này:
+#   1) liệt kê monitor thật từ `xrandr --listmonitors` + các monitor đã có trong xfconf;
+#   2) đặt last-image / last-single-image / image-style=5 cho từng monitor (tạo key nếu chưa có);
+#   3) đặt thêm khóa cũ image-path/image-style/image-show để tương thích ngược.
+# Không đổi gì nếu đã đúng wallpaper BytwX; lỗi bất kỳ đều bỏ qua để không chặn phiên đăng nhập.
+set -uo pipefail
+
+WALL="/usr/share/backgrounds/bytwx/bytwx-wallpaper.png"
+CHANNEL="xfce4-desktop"
+
+[ -s "$WALL" ] || exit 0
+command -v xfconf-query >/dev/null 2>&1 || exit 0
+
+# Chờ xfconfd + xfdesktop khởi động xong (tối đa ~5s)
+for _ in 1 2 3 4 5; do
+  xfconf-query -c "$CHANNEL" -l >/dev/null 2>&1 && break
+  sleep 1
+done
+
+set_prop() {
+  # $1 = đường dẫn property, $2 = kiểu (string|int|bool), $3 = giá trị
+  local path="$1" type="$2" value="$3"
+  if xfconf-query -c "$CHANNEL" -p "$path" >/dev/null 2>&1; then
+    xfconf-query -c "$CHANNEL" -p "$path" -s "$value" >/dev/null 2>&1 || true
+  else
+    xfconf-query -c "$CHANNEL" -p "$path" -n -t "$type" -s "$value" >/dev/null 2>&1 || true
+  fi
+}
+
+# 1) Tên monitor: từ xrandr --listmonitors (dòng: "0: +*Virtual-1 1280/338x800/211+0+0  Virtual-1")
+#    và từ các monitor đã có trong xfconf (monitor0, monitorVirtual-1, ...).
+MONITORS=""
+if command -v xrandr >/dev/null 2>&1; then
+  MONITORS="$(xrandr --listmonitors 2>/dev/null \
+    | awk 'NR>1 {print $NF}' | sed 's/[*+]//g' | grep -E '^[A-Za-z0-9._-]+$' || true)"
+fi
+EXISTING="$(xfconf-query -c "$CHANNEL" -l 2>/dev/null \
+  | sed -n 's#^/backdrop/screen0/\(monitor[^/]*\)/.*#\1#p' | sort -u || true)"
+ALL="$(printf '%s\n%s\n' "$EXISTING" "$MONITORS" | sed '/^$/d' | sort -u)"
+# Luôn có monitor0 làm phương án cuối
+printf '%s\n' "$ALL" | grep -qx 'monitor0' || ALL="${ALL}"$'\n'"monitor0"
+
+# 2) Đặt wallpaper cho từng monitor (kiểu mới XFCE 4.16+)
+while IFS= read -r m; do
+  [ -n "$m" ] || continue
+  base="/backdrop/screen0/$m"
+  set_prop "$base/workspace0/last-image"        string "$WALL"
+  set_prop "$base/workspace0/last-single-image" string "$WALL"
+  set_prop "$base/workspace0/image-style"       int    5
+  set_prop "$base/workspace0/color-style"       int    0
+  set_prop "$base/workspace0/backdrop-cycle-enable" bool false
+  # Khóa kiểu cũ (một số bản xfdesktop vẫn đọc khi migrate)
+  set_prop "$base/image-path"  string "$WALL"
+  set_prop "$base/image-style" int    5
+  set_prop "$base/image-show"  bool   true
+done <<< "$ALL"
+
+# 3) Yêu cầu xfdesktop vẽ lại nền (không lỗi nếu không có tiến trình)
+if command -v xfdesktop >/dev/null 2>&1; then
+  xfdesktop --reload >/dev/null 2>&1 || true
+fi
+exit 0
