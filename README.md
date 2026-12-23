@@ -65,15 +65,26 @@ BytwX-Desktop/
 
 - Trước khi ghi đè `xfce4-panel.xml`, `bytwx-layout` luôn sao lưu `.bak-YYYYmmdd-HHMMSS`.
 - Không cần root — chỉ sửa `~/.config` của người dùng hiện tại; đổi xong tự `xfce4-panel --restart` (nếu đang trong phiên X).
-- Phím tắt: `Super+Space` mở Whisker, `Super+E` mở file, `Super+Shift+S` Flameshot, `Super+L` khóa màn hình, `Ctrl+Alt+T` terminal.
+- Phím tắt: `Super+Space` Whisker, `Super+E` file, `Super+Shift+S` Flameshot, `Super+Shift+O` OCR, `Super+V` clipboard, `Alt+Space` Spotlight, `Super+Mũi tên` chia cửa sổ (xfwm4 tile), `Super+/` bảng phím tắt, `Super+L` khóa máy, `Ctrl+Alt+T` terminal. Lựa chọn phím nằm trong `xfce-settings/.../xfce4-keyboard-shortcuts.xml`; chuột flat + bàn phím repeat 250ms/40 lần-giây trong `pointers.xml` + `keyboard.xml`.
 
-## Hiệu ứng picom (`bytwx-effects`)
+## Hiệu ứng — 3 preset (`bytwx-effects`)
 
-- Mặc định **tắt** (dùng compositor có sẵn của xfwm4 — nhẹ, hợp máy 8 GB RAM).
-- `bytwx-effects on`: cần gói `picom` (thiếu thì nhắc `sudo apt install picom` và thoát mã 1), tắt compositor xfwm4 để không giành nhau, chạy picom với `/etc/xdg/bytwx/picom.conf`, tạo `~/.config/autostart/bytwx-picom.desktop`. Nếu picom chết ngay sau khi bật ⇒ tự bật lại compositor xfwm4.
-- `bytwx-effects off`: tắt picom, bật lại compositor xfwm4, xóa autostart.
-- `bytwx-effects status`: xem picom đang chạy / đã cài / autostart / compositor xfwm4.
-- `bytwx-desktop-fallback` cũng giữ bất biến: chỉ **một** compositor chạy (có autostart picom và picom sống ⇒ tắt compositor xfwm4; ngược lại bật lên).
+| Lệnh | Preset | Chi tiết |
+|---|---|---|
+| `bytwx-effects light` | **Nhẹ** (VirtualBox / game / pin yếu) | Compositor xfwm4 gốc — 0 lag, tối ưu FPS |
+| `bytwx-effects smooth` | **Mượt** (mặc định máy thật) | picom: bo góc 10 + bóng mềm + fade + animations (zoom mở/đóng, slide workspace) — không blur |
+| `bytwx-effects blur` | **Kính mờ** (đẹp tối đa) | Mượt + dual_kawase blur cho terminal / Whisker / notifyd / taskbar (tốn GPU hơn) |
+| `bytwx-effects on` / `off` | tương thích bản cũ | `on` = smooth, `off` = light |
+| `bytwx-effects status` | — | Preset hiện tại + phiên bản picom (animations cần picom v12+) |
+
+- Cấu hình: `configs/picom/{smooth,blur}{,-compat}.conf` → cài vào `/etc/xdg/bytwx/picom/`; script tự dùng bản `-compat` (bỏ animations) khi `picom --version < 12` hoặc picom từ chối cấu hình — tốc độ vàng 120–180 ms, không dùng hiệu ứng 300–400 ms.
+- Preset được lưu ở `~/.config/bytwx/effects.preset`; autostart `bytwx-picom.desktop` chỉ tạo khi chọn smooth/blur.
+- `bytwx-desktop-fallback` đọc preset: smooth/blur + có picom ⇒ tắt compositor xfwm4; light hoặc picom thiếu/chết ⇒ bật compositor xfwm4 (chỉ **một** compositor chạy).
+- customize.sh nối thêm khối CSS có marker vào `gtk.css` của Fluent-Dark/Light: hover/gạt nút chuyển màu mượt + đường gạch chỉ báo cửa sổ đang mở trên taskbar kiểu Win 11.
+
+## Thunar — menu chuột phải (`xfce-settings/Thunar/uca.xml`)
+
+`Open Terminal Here` · `Quét virus (ClamAV)` · `Mở bằng VS Code` · `Nén ảnh sang WebP` / `Chuyển ảnh sang JPG` · `Xem dung lượng` · `Sao chép đường dẫn` · `Gửi qua Wi-Fi (LocalSend)` · `Nén .zip` / `Nén .7z` — mọi hành động gọi `bytwx-thunar-actions` (gói `bytwx-extras`); thiếu công cụ nền thì bắn thông báo hướng dẫn, không văng lỗi.
 
 ## Con trỏ BytwX (chuyển từ bộ con trỏ Windows của Bytw)
 

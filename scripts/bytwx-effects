@@ -1,20 +1,29 @@
 #!/usr/bin/env bash
 # language: bash · file: BytwX-Desktop/scripts/bytwx-effects · target: /usr/local/bin/bytwx-effects
-# BytwX 0.2 — bật/tắt hiệu ứng compositor picom (bóng đổ, blur, bo góc) cho NGƯỜI DÙNG HIỆN TẠI.
+# BytwX 0.2 — 3 preset hiệu ứng kiểu Windows 11, cho NGƯỜI DÙNG HIỆN TẠI:
 #
-#   bytwx-effects on      # bật picom (tắt compositor có sẵn của xfwm4 để không giành nhau)
-#   bytwx-effects off     # tắt picom, trả compositor về xfwm4 (mặc định — an toàn cho VM/máy yếu)
-#   bytwx-effects status  # xem đang bật/tắt, đã cài picom chưa
-#   bytwx-effects start-bg  # (nội bộ, autostart) khởi động lại picom nếu đã bật trước đó
+#   bytwx-effects light    # NHẲ: dùng compositor xfwm4 gốc (hoặc tắt hẳn) — 0 lag, hợp VirtualBox/Game/pin yếu
+#   bytwx-effects smooth   # MƯỢT (mặc định máy thật): picom bo góc 10 + bóng mềm + fade + animations, KHÔNG blur
+#   bytwx-effects blur     # KÍNH MỜ (đẹp tối đa): mượt + dual_kawase blur cho terminal/menu/thông báo/taskbar
+#   bytwx-effects off      # = light (giữ tương thích bản cũ)
+#   bytwx-effects on       # = smooth (giữ tương thích bản cũ)
+#   bytwx-effects status   # xem preset + trạng thái picom / compositor
+#   bytwx-effects start-bg # (nội bộ, autostart) khởi động picom theo preset đã chọn
 #
-# Vì sao cần tắt xfwm4 compositing khi bật picom: XFCE chỉ cho MỘT compositor hoạt động;
-# chạy cả hai sẽ nháy hình, mất bóng cửa sổ hoặc treo đồ họa trên GPU yếu.
-# Cấu hình picom: /etc/xdg/bytwx/picom.conf (hoặc ~/.config/bytwx/picom.conf).
-# Nếu chưa cài picom, script chỉ in hướng dẫn — KHÔNG tự cài, KHÔNG tự bật.
-set -euo pipefail
+# Chi tiết kỹ thuật:
+# - Chỉ MỘT compositor chạy: bật picom => tắt compositor xfwm4 (ngược lại bật lại).
+# - picom bản CŨ trong kho APT chưa có animations (có ở picom v12+): script kiểm tra
+#   `picom --version`, dùng bản "-compat.conf" (bỏ animations) khi cần; nếu picom vẫn
+#   từ chối cấu hình (thoát ngay) thì tự thử bản compat rồi mới báo lỗi.
+# - Tốc độ vàng 120–180ms: fade-delta/stiffness trong cấu hình được chỉnh theo mốc đó,
+#   không dùng hiệu ứng 300–400ms (bị rề rà).
+# - Cấu hình picom: /etc/xdg/bytwx/picom/<preset>.conf (ghi đè bằng ~/.config/bytwx/picom/<preset>.conf).
+# - Lựa chọn preset lưu ở ~/.config/bytwx/effects.preset (bytwx-desktop-fallback đọc file này).
+set -uo pipefail
 
-PICOM_CONF="${BYTWX_PICOM_CONF:-/etc/xdg/bytwx/picom.conf}"
-[ -f "$PICOM_CONF" ] || PICOM_CONF="$HOME/.config/bytwx/picom.conf"
+CFG_DIR_SYS="/etc/xdg/bytwx/picom"
+CFG_DIR_USER="${XDG_CONFIG_HOME:-$HOME/.config}/bytwx/picom"
+PRESET_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/bytwx/effects.preset"
 AUTOSTART_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/autostart"
 AUTOSTART="$AUTOSTART_DIR/bytwx-picom.desktop"
 
@@ -24,10 +33,49 @@ warn() { printf '[bytwx-effects][CẢNH BÁO] %s\n' "$*" >&2; }
 has_display() { [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; }
 
 xf_set() {
-  # $1 = channel, $2 = property, $3 = bool value
+  # $1 = channel, $2 = property, $3 = giá trị, $4 = kiểu
   command -v xfconf-query >/dev/null 2>&1 || return 0
-  xfconf-query -c "$1" -p "$2" -n -t bool -s "$3" >/dev/null 2>&1 \
-    || xfconf-query -c "$1" -p "$2" -s "$3" >/dev/null 2>&1 || true
+  if xfconf-query -c "$1" -p "$2" >/dev/null 2>&1; then
+    xfconf-query -c "$1" -p "$2" -s "$3" >/dev/null 2>&1 || true
+  else
+    xfconf-query -c "$1" -p "$2" -n -t "$4" -s "$3" >/dev/null 2>&1 || true
+  fi
+}
+
+compositor_on()  { xf_set xfwm4 /general/use_compositing true  bool; }
+compositor_off() { xf_set xfwm4 /general/use_compositing false bool; }
+
+read_preset() {
+  if [ -f "$PRESET_FILE" ]; then
+    head -n1 "$PRESET_FILE" | tr -d '[:space:]'
+  else
+    echo "smooth"
+  fi
+}
+
+save_preset() { mkdir -p "$(dirname "$PRESET_FILE")"; printf '%s\n' "$1" > "$PRESET_FILE"; }
+
+picom_major() {
+  # In số phiên bản chính của picom (vd "v12.5" -> 12); lỗi -> in 0
+  local v
+  v="$(picom --version 2>/dev/null | grep -oE '[0-9]+\.[0-9]+' | head -n1 | cut -d. -f1)"
+  echo "${v:-0}"
+}
+
+resolve_conf() {
+  # $1 = preset (smooth|blur); in đường dẫn cấu hình sẽ dùng (không in nếu không tìm thấy)
+  local preset="$1" major cand
+  [ -f "$CFG_DIR_USER/$preset.conf" ] && { echo "$CFG_DIR_USER/$preset.conf"; return 0; }
+  major="$(picom_major)"
+  if [ "$major" -ge 12 ]; then
+    cand="$CFG_DIR_SYS/$preset.conf"
+    [ -f "$cand" ] && { echo "$cand"; return 0; }
+  fi
+  cand="$CFG_DIR_SYS/$preset-compat.conf"
+  [ -f "$cand" ] && { echo "$cand"; return 0; }
+  # Dự phòng: cấu hình picom chung của BytwX (bản 0.1/0.2 đầu)
+  [ -f /etc/xdg/bytwx/picom.conf ] && { echo "/etc/xdg/bytwx/picom.conf"; return 0; }
+  return 1
 }
 
 write_autostart() {
@@ -35,8 +83,8 @@ write_autostart() {
   cat > "$AUTOSTART" <<'EOF'
 [Desktop Entry]
 Type=Application
-Name=BytwX Picom (hiệu ứng đồ họa)
-Comment=Khởi động picom nếu người dùng đã bật bytwx-effects on
+Name=BytwX Effects (hiệu ứng picom)
+Comment=Khởi động picom theo preset bytwx-effects đã chọn
 Exec=/usr/local/bin/bytwx-effects start-bg
 OnlyShowIn=XFCE;
 NoDisplay=true
@@ -47,66 +95,118 @@ EOF
 
 remove_autostart() { rm -f "$AUTOSTART"; }
 
-start_picom() {
+try_start_picom() {
+  # $1 = đường dẫn cấu hình; khởi động picom, trả 0 nếu còn sống sau khi bật
+  local conf="$1"
   local extra=()
-  [ -f "$PICOM_CONF" ] && extra=(--config "$PICOM_CONF")
-  # --daemon: picom tự tách nền; --detect-client-opacity tránh lỗi một số app
+  [ -n "$conf" ] && [ -f "$conf" ] && extra=(--config "$conf")
   picom "${extra[@]}" --daemon --detect-client-opacity >/dev/null 2>&1 || \
     picom "${extra[@]}" -b >/dev/null 2>&1 || true
+  sleep 1
+  pgrep -x picom >/dev/null 2>&1
+}
+
+start_preset() {
+  # $1 = smooth|blur — bật picom với preset; tự fallback khi cấu hình bị từ chối
+  local preset="$1" conf conf2
+  command -v picom >/dev/null 2>&1 || {
+    warn "Chưa cài picom. Cài bằng: sudo apt install picom (hoặc mở BytwX Center → Cài nhanh)."
+    warn "Tạm dùng compositor xfwm4 (preset light)."
+    compositor_on
+    return 1
+  }
+  compositor_off
+  pkill -x picom >/dev/null 2>&1 || true
+  if ! has_display; then
+    write_autostart
+    save_preset "$preset"
+    say "Đã chọn preset '$preset' — picom sẽ bật ở lần đăng nhập sau (hiện không có phiên đồ họa)."
+    return 0
+  fi
+  conf="$(resolve_conf "$preset" || true)"
+  if try_start_picom "$conf"; then
+    write_autostart; save_preset "$preset"
+    return 0
+  fi
+  # picom từ chối cấu hình chính (vd chưa nhận animations) -> thử bản compat
+  pkill -x picom >/dev/null 2>&1 || true
+  if [ -n "${conf:-}" ]; then
+    conf2="${conf%.conf}-compat.conf"
+  else
+    conf2=""
+  fi
+  [ "$conf2" = "$conf" ] && conf2=""     # đã là compat thì không thử lại
+  if [ -n "$conf2" ] && [ -f "$conf2" ] && try_start_picom "$conf2"; then
+    warn "picom chưa hỗ trợ animations — đã chuyển sang cấu hình tương thích (bóng + bo góc + fade)."
+    write_autostart; save_preset "$preset"
+    return 0
+  fi
+  warn "picom không khởi động được (thiếu GPU/GLX trong VM?). Trả compositor về xfwm4."
+  compositor_on
+  remove_autostart
+  return 1
+}
+
+stop_picom() {
+  pkill -x picom >/dev/null 2>&1 || true
+  remove_autostart
 }
 
 case "${1:-}" in
-  on)
-    command -v picom >/dev/null 2>&1 || {
-      warn "Chưa cài picom. Cài bằng: sudo apt install picom (hoặc mở BytwX Center → Cài nhanh)."
-      exit 1
-    }
-    xf_set xfwm4 /general/use_compositing false
-    pkill -x picom >/dev/null 2>&1 || true
-    if has_display; then
-      start_picom
-      sleep 0.4
-      if pgrep -x picom >/dev/null 2>&1; then
-        say "Đã BẬT hiệu ứng picom (bóng đổ/blur nhẹ). Tắt bằng: bytwx-effects off"
-      else
-        warn "picom không khởi động được (thiếu GPU/GLX trong VM?). Đã trả compositor về xfwm4."
-        xf_set xfwm4 /general/use_compositing true
-        remove_autostart
-        exit 1
-      fi
-    else
-      say "Đã bật picom cho lần đăng nhập sau (hiện không có phiên đồ họa)."
-    fi
-    write_autostart
+  light|off)
+    stop_picom
+    compositor_on
+    save_preset light
+    say "✓ Preset NHẸ — compositor xfwm4 (mượt, an toàn cho VM/máy yếu, tối ưu FPS)."
     ;;
-  off)
-    pkill -x picom >/dev/null 2>&1 || true
-    xf_set xfwm4 /general/use_compositing true
-    remove_autostart
-    say "Đã TẮT picom — compositor của xfwm4 đã bật lại (mượt và an toàn cho VM)."
+  on|smooth)
+    if start_preset smooth; then
+      say "✓ Preset MƯỢT — picom: bo góc 10 + bóng mềm + fade + animations (không blur)."
+    else
+      say "Đang dùng compositor xfwm4. Cài picom rồi chạy lại: bytwx-effects smooth"
+    fi
+    ;;
+  blur)
+    if start_preset blur; then
+      say "✓ Preset KÍNH MỜ — mượt + dual_kawase blur (terminal/menu/thông báo/taskbar). Tốn GPU hơn."
+    else
+      say "Đang dùng compositor xfwm4. Cài picom rồi chạy lại: bytwx-effects blur"
+    fi
     ;;
   start-bg)
-    # Autostart: tôn trọng quyết định trước đó; chỉ chạy nếu có autostart + có picom.
-    command -v picom >/dev/null 2>&1 || exit 0
-    [ -f "$AUTOSTART" ] || exit 0
+    # Autostart: chỉ chạy khi preset là smooth/blur và có picom.
+    local_preset="$(read_preset)"
+    command -v picom >/dev/null 2>&1 || { compositor_on; exit 0; }
     has_display || exit 0
-    pgrep -x picom >/dev/null 2>&1 && exit 0
-    xf_set xfwm4 /general/use_compositing false
-    start_picom
+    case "$local_preset" in
+      smooth|blur)
+        pgrep -x picom >/dev/null 2>&1 && exit 0
+        compositor_off
+        conf="$(resolve_conf "$local_preset" || true)"
+        try_start_picom "$conf" || compositor_on
+        ;;
+      *) compositor_on ;;
+    esac
     ;;
   status)
+    preset="$(read_preset)"
+    case "$preset" in
+      smooth) say "Preset hiện tại: MƯỢT (picom)" ;;
+      blur)   say "Preset hiện tại: KÍNH MỜ (picom + blur)" ;;
+      *)      say "Preset hiện tại: NHẸ (compositor xfwm4)" ;;
+    esac
     if command -v picom >/dev/null 2>&1; then
-      if pgrep -x picom >/dev/null 2>&1; then say "picom: ĐANG CHẠY"; else say "picom: đang tắt (đã cài)"; fi
+      say "picom: $(pgrep -x picom >/dev/null 2>&1 && echo 'ĐANG CHẠY' || echo 'đang tắt') — phiên bản $(picom --version 2>/dev/null | head -n1 || echo '?') (animations cần picom v12+)"
     else
-      say "picom: CHƯA CÀI (đang dùng compositor có sẵn của xfwm4)"
+      say "picom: CHƯA CÀI (sudo apt install picom)"
     fi
-    if [ -f "$AUTOSTART" ]; then say "Tự bật khi đăng nhập: có"; else say "Tự bật khi đăng nhập: không"; fi
     command -v xfconf-query >/dev/null 2>&1 && \
       say "xfwm4 use_compositing: $(xfconf-query -c xfwm4 -p /general/use_compositing 2>/dev/null || echo '?')" || true
     ;;
   -h|--help|help|"")
-    sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'
+    sed -n '2,30p' "$0" | sed 's/^# \{0,1\}//'
     ;;
   *)
-    warn "Tham số không hợp lệ: $1 (dùng: on | off | status)"; exit 2 ;;
+    warn "Tham số không hợp lệ: $1 (dùng: light | smooth | blur | on | off | status)"
+    exit 2 ;;
 esac

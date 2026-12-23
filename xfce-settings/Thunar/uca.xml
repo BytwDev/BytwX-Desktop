@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BytwX 0.2 — Custom Actions chuột phải của Thunar (cài vào ~/.config/Thunar/uca.xml
+     qua build.sh — chép vào /etc/skel/.config và mọi home có sẵn).
+     Mọi hành động gọi script của gói bytwx-extras: /usr/bin/bytwx-thunar-actions <lệnh> ...
+     Thiếu công cụ nền (clamscan, code, zip...) script sẽ bắn thông báo hướng dẫn, không văng lỗi. -->
+<actions>
+  <action>
+    <icon>utilities-terminal</icon>
+    <name>Open Terminal Here</name>
+    <submenu></submenu>
+    <unique-id>1700000001.bytwx-open-terminal</unique-id>
+    <command>bytwx-thunar-actions open-terminal %F</command>
+    <description>Mở terminal tại thư mục đang chọn</description>
+    <range>*</range>
+    <patterns>*</patterns>
+    <directories/>
+    <audio-files/>
+    <image-files/>
+    <other-files/>
+    <text-files/>
+    <video-files/>
+  </action>
+  <action>
+    <icon>security-high</icon>
+    <name>Quét virus (ClamAV)</name>
+    <submenu></submenu>
+    <unique-id>1700000002.bytwx-scan</unique-id>
+    <command>bytwx-thunar-actions scan %F</command>
+    <description>Quét tệp/thư mục này bằng bytwx-security (ClamAV)</description>
+    <range>*</range>
+    <patterns>*</patterns>
+    <directories/>
+    <audio-files/>
+    <image-files/>
+    <other-files/>
+    <text-files/>
+    <video-files/>
+  </action>
+  <action>
+    <icon>application-x-executable</icon>
+    <name>Mở bằng VS Code</name>
+    <submenu></submenu>
+    <unique-id>1700000003.bytwx-vscode</unique-id>
+    <command>bytwx-thunar-actions open-code %F</command>
+    <description>Mở thư mục/tệp bằng Visual Studio Code</description>
+    <range>*</range>
+    <patterns>*</patterns>
+    <directories/>
+    <other-files/>
+    <text-files/>
+  </action>
+  <action>
+    <icon>image-x-generic</icon>
+    <name>Nén ảnh sang WebP</name>
+    <submenu></submenu>
+    <unique-id>1700000004.bytwx-webp</unique-id>
+    <command>bytwx-thunar-actions img-convert webp %F</command>
+    <description>Chuyển ảnh sang WebP, nén nhẹ dung lượng (không đụng file gốc)</description>
+    <range>*</range>
+    <patterns>*.png;*.jpg;*.jpeg;*.bmp;*.webp</patterns>
+    <image-files/>
+  </action>
+  <action>
+    <icon>image-x-generic</icon>
+    <name>Chuyển ảnh sang JPG</name>
+    <submenu></submenu>
+    <unique-id>1700000005.bytwx-jpg</unique-id>
+    <command>bytwx-thunar-actions img-convert jpg %F</command>
+    <description>Chuyển ảnh sang JPG chất lượng 85 (không đụng file gốc)</description>
+    <range>*</range>
+    <patterns>*.png;*.webp;*.bmp;*.jpeg</patterns>
+    <image-files/>
+  </action>
+  <action>
+    <icon>drive-harddisk</icon>
+    <name>Xem dung lượng</name>
+    <submenu></submenu>
+    <unique-id>1700000006.bytwx-size</unique-id>
+    <command>bytwx-thunar-actions folder-size %F</command>
+    <description>Xem dung lượng tệp/thư mục đã chọn</description>
+    <range>*</range>
+    <patterns>*</patterns>
+    <directories/>
+    <audio-files/>
+    <image-files/>
+    <other-files/>
+    <text-files/>
+    <video-files/>
+  </action>
+  <action>
+    <icon>edit-copy</icon>
+    <name>Sao chép đường dẫn</name>
+    <submenu></submenu>
+    <unique-id>1700000007.bytwx-copy-path</unique-id>
+    <command>bytwx-thunar-actions copy-path %F</command>
+    <description>Copy đường dẫn tuyệt đối vào clipboard</description>
+    <range>*</range>
+    <patterns>*</patterns>
+    <directories/>
+    <audio-files/>
+    <image-files/>
+    <other-files/>
+    <text-files/>
+    <video-files/>
+  </action>
+  <action>
+    <icon>network-wireless</icon>
+    <name>Gửi qua Wi-Fi (LocalSend)</name>
+    <submenu></submenu>
+    <unique-id>1700000008.bytwx-localsend</unique-id>
+    <command>bytwx-thunar-actions localsend %F</command>
+    <description>Gửi tệp sang điện thoại/máy khác trong mạng LAN qua LocalSend</description>
+    <range>*</range>
+    <patterns>*</patterns>
+    <audio-files/>
+    <image-files/>
+    <other-files/>
+    <text-files/>
+    <video-files/>
+  </action>
+  <action>
+    <icon>package-x-generic</icon>
+    <name>Nén .zip</name>
+    <submenu></submenu>
+    <unique-id>1700000009.bytwx-zip</unique-id>
+    <command>bytwx-thunar-actions compress zip %F</command>
+    <description>Nén các tệp/thư mục đã chọn thành .zip</description>
+    <range>*</range>
+    <patterns>*</patterns>
+    <directories/>
+    <audio-files/>
+    <image-files/>
+    <other-files/>
+    <text-files/>
+    <video-files/>
+  </action>
+  <action>
+    <icon>package-x-generic</icon>
+    <name>Nén .7z</name>
+    <submenu></submenu>
+    <unique-id>1700000010.bytwx-7z</unique-id>
+    <command>bytwx-thunar-actions compress 7z %F</command>
+    <description>Nén các tệp/thư mục đã chọn thành .7z (nén mạnh hơn)</description>
+    <range>*</range>
+    <patterns>*</patterns>
+    <directories/>
+    <audio-files/>
+    <image-files/>
+    <other-files/>
+    <text-files/>
+    <video-files/>
+  </action>
+</actions>

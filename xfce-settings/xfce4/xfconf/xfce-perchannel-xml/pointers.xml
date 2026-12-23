@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BytwX 0.2 — chuột profile FLAT (tắt gia tốc, con trỏ chạy 1:1 như Windows khi tắt
+     "Cải thiện độ chính xác con trỏ"). Kênh "pointers" của xfce4-mouse-settings.
+     Ghi cả hai bộ tên thuộc tính (Acceleration và Pointer_Acceleration) để khớp
+     nhiều phiên bản xfsettingsd; thuộc tính nào không dùng sẽ bị bỏ qua vô hại.
+     Đặt 1.0 + flat = không gia tốc; ai muốn nhanh hơn chỉnh trong Settings → Mouse. -->
+<channel name="pointers" version="1.0">
+  <property name="Default" type="empty">
+    <property name="Acceleration" type="double" value="1.0"/>
+    <property name="Pointer_Acceleration" type="double" value="1.0"/>
+    <property name="Threshold" type="int" value="0"/>
+    <property name="Pointer_Threshold" type="int" value="0"/>
+    <property name="Accel_Profile" type="string" value="flat"/>
+    <property name="Pointer_Accel_Profile" type="string" value="flat"/>
+    <property name="ReverseScroll" type="bool" value="false"/>
+  </property>
+</channel>

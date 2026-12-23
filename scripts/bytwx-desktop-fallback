@@ -65,17 +65,25 @@ if command -v xfdesktop >/dev/null 2>&1; then
 fi
 
 # 4) An toàn compositor: XFCE chỉ cho MỘT compositor chạy.
-#    - Nếu người dùng đã bật picom (có ~/.config/autostart/bytwx-picom.desktop và picom đang chạy)
-#      => tắt compositor của xfwm4 để không giành nhau (nháy hình / mất bóng cửa sổ).
-#    - Ngược lại (mặc định, hoặc picom chết) => bật lại compositor xfwm4 để vẫn có bóng đổ mượt.
+#    - Preset hiệu ứng lưu ở ~/.config/bytwx/effects.preset (bytwx-effects smooth|blur|light).
+#    - smooth/blur + có picom => tắt compositor xfwm4, picom tự chạy qua autostart.
+#    - light (mặc định an toàn cho VM/máy yếu), hoặc picom thiếu/chết => bật compositor xfwm4.
 #    Lỗi bất kỳ đều bỏ qua — không được chặn phiên đăng nhập.
 PICOM_AUTOSTART="${XDG_CONFIG_HOME:-$HOME/.config}/autostart/bytwx-picom.desktop"
+PRESET_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/bytwx/effects.preset"
+PRESET="smooth"
+[ -f "$PRESET_FILE" ] && PRESET="$(head -n1 "$PRESET_FILE" | tr -d '[:space:]')"
 if xfconf-query -c xfwm4 -p /general/use_compositing >/dev/null 2>&1 \
    || xfconf-query -c xfwm4 -p /general/use_compositing -n -t bool -s true >/dev/null 2>&1; then
-  if [ -f "$PICOM_AUTOSTART" ] && pgrep -x picom >/dev/null 2>&1; then
-    xfconf-query -c xfwm4 -p /general/use_compositing -s false >/dev/null 2>&1 || true
-  else
-    xfconf-query -c xfwm4 -p /general/use_compositing -s true >/dev/null 2>&1 || true
-  fi
+  case "$PRESET" in
+    smooth|blur)
+      if command -v picom >/dev/null 2>&1 && { pgrep -x picom >/dev/null 2>&1 || [ -f "$PICOM_AUTOSTART" ]; }; then
+        xfconf-query -c xfwm4 -p /general/use_compositing -s false >/dev/null 2>&1 || true
+      else
+        xfconf-query -c xfwm4 -p /general/use_compositing -s true >/dev/null 2>&1 || true
+      fi
+      ;;
+    *) xfconf-query -c xfwm4 -p /general/use_compositing -s true >/dev/null 2>&1 || true ;;
+  esac
 fi
 exit 0

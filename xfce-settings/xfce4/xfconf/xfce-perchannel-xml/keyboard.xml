@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BytwX 0.2 — bàn phím "dính tay" kiểu Windows: tắt gia tốc? không — repeat delay ~250ms
+     và repeat rate ~40 lần/giây (mặc định XFCE: 500ms / 20 lần/giây, hơi chậm).
+     Kênh "keyboard" của xfce4-keyboard-settings: /Default/KeyRepeat/{Repeat,Delay,Rate}. -->
+<channel name="keyboard" version="1.0">
+  <property name="Default" type="empty">
+    <property name="KeyRepeat" type="empty">
+      <property name="Repeat" type="bool" value="true"/>
+      <property name="Delay" type="int" value="250"/>
+      <property name="Rate" type="int" value="40"/>
+    </property>
+  </property>
+</channel>
