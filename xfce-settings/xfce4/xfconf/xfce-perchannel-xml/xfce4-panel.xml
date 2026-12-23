@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- BytwX 0.2 — panel trên + dock dưới tự ẩn (áp cho /etc/skel VÀ user live hiện có qua build.sh).
      Panel-1 (trên): Whisker (logo bytwx-logo) | show desktop | launcher (trình duyệt, file, terminal,
-       bytwx-center, cài đặt) | tasklist | giãn | pager (1 2 3 4) | systray | clock.
+       bytwx-center, cài đặt) | tasklist | giãn | pager (1 2 3 4) | systray | clock (giờ Hà Nội).
      Panel-2 (dưới): dock nổi giữa đáy, tự ẩn thông minh, chứa các app cơ bản (launcher-20).
      Các file .desktop của launcher nằm trong ~/.config/xfce4/panel/launcher-<id>/ (xfce-settings chép sẵn). -->
 <channel name="xfce4-panel" version="1.0">
@@ -81,6 +81,9 @@
     <property name="plugin-8" type="string" value="clock">
       <property name="mode" type="uint" value="2"/>
       <property name="digital-format" type="string" value="%H:%M - %d/%m"/>
+      <!-- BytwX 0.2: luôn hiển thị GIỜ HÀ NỘI (UTC+7), kể cả khi hệ thống đổi múi giờ khác -->
+      <property name="timezone" type="string" value="Asia/Ho_Chi_Minh"/>
+      <property name="tooltip-format" type="string" value="%A, %d/%m/%Y — %H:%M:%S (giờ Hà Nội)"/>
     </property>
     <property name="plugin-20" type="string" value="launcher">
       <property name="items" type="array">
