@@ -1,0 +1,85 @@
+# language: yaml · file: .github/workflows/ci-checks.yml · target: GitHub Actions (ubuntu-latest)
+# CI nhanh cho mọi push/PR vào BytwX-Desktop (giao diện — KHÔNG build icon từ vendor/ trên Windows
+# và cũng không build gì nặng ở đây; chỉ kiểm tra cú pháp):
+#   lint     — bash -n scripts/* + XML parse xfce-settings/ + layouts/ + kiểm tra tài nguyên bắt buộc
+#   security — gitleaks quét secret/token rò rỉ (CHẶN)
+
+name: CI checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Kiểm tra bug / cấu hình
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lấy mã nguồn
+        uses: actions/checkout@v4
+
+      - name: bash -n mọi script
+        run: |
+          set -euo pipefail
+          FAIL=0
+          while IFS= read -r -d '' f; do
+            head -n1 "$f" | grep -qE '#!.*(sh|bash)' || continue
+            bash -n "$f" || { echo "::error::bash -n FAIL: $f"; FAIL=1; }
+          done < <(find scripts -type f -print0 2>/dev/null)
+          [ "$FAIL" = "0" ] || exit 1
+          echo "bash -n OK"
+
+      - name: XML parse mọi cấu hình XFCE + layouts
+        run: |
+          set -euo pipefail
+          FAIL=0
+          while IFS= read -r -d '' f; do
+            python3 -c "import xml.etree.ElementTree as ET, sys; ET.parse(sys.argv[1])" "$f" \
+              || { echo "::error::XML FAIL: $f"; FAIL=1; }
+          done < <(find xfce-settings layouts -name '*.xml' -type f -print0 2>/dev/null)
+          [ "$FAIL" = "0" ] || exit 1
+          echo "XML OK"
+
+      - name: Tài nguyên bắt buộc phải tồn tại (wallpaper, logo, con trỏ, layouts, picom)
+        run: |
+          set -euo pipefail
+          FAIL=0
+          for f in \
+            wallpaper/bytwx-wallpaper.png \
+            xfce-settings/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml \
+            xfce-settings/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml \
+            xfce-settings/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml \
+            xfce-settings/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml \
+            xfce-settings/Thunar/uca.xml \
+            layouts/win11.xml layouts/win11-docklike.xml layouts/traditional.xml \
+            configs/picom/smooth.conf configs/picom/blur.conf \
+            cursors/BytwX-Cursor-Dark/cursor.theme cursors/BytwX-Cursor-Light/cursor.theme \
+            lightdm/slick-greeter.conf; do
+            [ -s "$f" ] || { echo "::error::Thiếu tài nguyên bắt buộc: $f"; FAIL=1; }
+          done
+          # Con trỏ phải có file cursor thật (không chỉ cursor.theme rỗng)
+          for c in BytwX-Cursor-Dark BytwX-Cursor-Light; do
+            n="$(find "cursors/$c/cursors" -maxdepth 1 -type f 2>/dev/null | wc -l)"
+            [ "$n" -gt 0 ] || { echo "::error::Theme con trỏ $c rỗng"; FAIL=1; }
+          done
+          [ "$FAIL" = "0" ] || exit 1
+          echo "Tài nguyên OK"
+
+  security:
+    name: Quét bảo mật (secret rò rỉ)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lấy mã nguồn (đủ lịch sử cho gitleaks)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Gitleaks — quét secret/token/key trong repo (CHẶN merge)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
