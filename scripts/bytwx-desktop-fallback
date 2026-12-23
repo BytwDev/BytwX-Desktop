@@ -63,4 +63,19 @@ done <<< "$ALL"
 if command -v xfdesktop >/dev/null 2>&1; then
   xfdesktop --reload >/dev/null 2>&1 || true
 fi
+
+# 4) An toàn compositor: XFCE chỉ cho MỘT compositor chạy.
+#    - Nếu người dùng đã bật picom (có ~/.config/autostart/bytwx-picom.desktop và picom đang chạy)
+#      => tắt compositor của xfwm4 để không giành nhau (nháy hình / mất bóng cửa sổ).
+#    - Ngược lại (mặc định, hoặc picom chết) => bật lại compositor xfwm4 để vẫn có bóng đổ mượt.
+#    Lỗi bất kỳ đều bỏ qua — không được chặn phiên đăng nhập.
+PICOM_AUTOSTART="${XDG_CONFIG_HOME:-$HOME/.config}/autostart/bytwx-picom.desktop"
+if xfconf-query -c xfwm4 -p /general/use_compositing >/dev/null 2>&1 \
+   || xfconf-query -c xfwm4 -p /general/use_compositing -n -t bool -s true >/dev/null 2>&1; then
+  if [ -f "$PICOM_AUTOSTART" ] && pgrep -x picom >/dev/null 2>&1; then
+    xfconf-query -c xfwm4 -p /general/use_compositing -s false >/dev/null 2>&1 || true
+  else
+    xfconf-query -c xfwm4 -p /general/use_compositing -s true >/dev/null 2>&1 || true
+  fi
+fi
 exit 0

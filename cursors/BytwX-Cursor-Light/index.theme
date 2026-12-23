@@ -1,0 +1,4 @@
+[Icon Theme]
+Name=BytwX-Cursor-Light
+Comment=Chuyển từ bộ con trỏ Windows của Bytw (light) sang XCursor
+Inherits=Adwaita

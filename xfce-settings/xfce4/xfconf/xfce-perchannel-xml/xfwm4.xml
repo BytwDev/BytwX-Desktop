@@ -1,19 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- BytwX 0.2 — xfwm4: theme Graphite-Dark, compositor bật + bóng đổ nhẹ, 4 workspace tên "1 2 3 4"
-     (pager hiển thị số gọn thay vì chữ "Workspace 1..4"). -->
+<!-- BytwX 0.2 — xfwm4: theme Fluent tối (BytwX-Fluent-Dark = symlink tới Fluent-Dark do
+     customize.sh build từ vinceliuice/Fluent-gtk-theme trong chroot), tiêu đề canh giữa,
+     nút cửa sổ kiểu Windows (thu nhỏ / phóng to / đóng ở bên phải), fade + bóng đổ nhẹ.
+     - use_compositing=true : compositor có sẵn của xfwm4 (an toàn cho VM/máy yếu).
+       Khi người dùng bật picom (bytwx-effects on), script tự đặt use_compositing=false
+       để hai compositor không giành nhau (tránh nháy hình / mất bóng).
+     - cycle_tabwin_mode=0 + cycle_preview=false : Alt+Tab gọn (chỉ icon, không preview lớn).
+     - 4 workspace tên "1 2 3 4". -->
 <channel name="xfwm4" version="1.0">
   <property name="general" type="empty">
-    <property name="theme" type="string" value="Graphite-Dark"/>
+    <property name="theme" type="string" value="BytwX-Fluent-Dark"/>
     <property name="title_font" type="string" value="Inter Bold 10"/>
+    <property name="title_alignment" type="string" value="center"/>
+    <property name="button_layout" type="string" value="O|HMC"/>
     <property name="use_compositing" type="bool" value="true"/>
     <property name="frame_opacity" type="int" value="100"/>
     <property name="inactive_opacity" type="int" value="100"/>
-    <property name="move_opacity" type="int" value="90"/>
-    <property name="resize_opacity" type="int" value="90"/>
-    <property name="popup_opacity" type="int" value="95"/>
+    <property name="move_opacity" type="int" value="92"/>
+    <property name="resize_opacity" type="int" value="92"/>
+    <property name="popup_opacity" type="int" value="96"/>
     <property name="show_frame_shadow" type="bool" value="true"/>
     <property name="show_dock_shadow" type="bool" value="true"/>
     <property name="show_popup_shadow" type="bool" value="true"/>
+    <property name="cycle_tabwin_mode" type="int" value="0"/>
+    <property name="cycle_preview" type="bool" value="false"/>
+    <property name="cycle_workspaces" type="bool" value="false"/>
+    <property name="cycle_apps_only" type="bool" value="false"/>
+    <property name="snap_to_border" type="bool" value="true"/>
+    <property name="snap_to_windows" type="bool" value="true"/>
     <property name="workspace_count" type="int" value="4"/>
     <property name="workspace_names" type="array">
       <value type="string" value="1"/>
@@ -25,5 +39,7 @@
     <property name="wrap_windows" type="bool" value="true"/>
     <property name="snap_width" type="int" value="10"/>
     <property name="snap_height" type="int" value="10"/>
+    <property name="double_click_action" type="string" value="maximize"/>
+    <property name="double_click_horizontal" type="string" value="right"/>
   </property>
 </channel>

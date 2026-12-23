@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BytwX 0.2 — Bố cục "traditional": panel trên cùng kiểu Linux Mint XFCE gốc (cao 34 px).
+     [ Whisker ] [ app ghim ] [ tasklist có tên cửa sổ ] [ giãn ] [ pager 1-2-3-4 ] [ systray ] [ đồng hồ ]
+     Dùng khi người dùng chọn "truyền thống" trong bytwx-layout / BytwX Center / First Boot. -->
+<channel name="xfce4-panel" version="1.0">
+  <property name="configver" type="int" value="2"/>
+  <property name="panels" type="empty">
+    <property name="panel-1" type="empty">
+      <property name="position" type="string" value="p=6;x=0;y=0"/>
+      <property name="position-locked" type="bool" value="true"/>
+      <property name="length" type="uint" value="100"/>
+      <property name="size" type="uint" value="34"/>
+      <property name="mode" type="uint" value="0"/>
+      <property name="autohide-behavior" type="uint" value="0"/>
+      <property name="enter-opacity" type="uint" value="100"/>
+      <property name="leave-opacity" type="uint" value="100"/>
+      <property name="background-style" type="uint" value="1"/>
+      <property name="background-rgba" type="array">
+        <value type="double" value="0.086"/>
+        <value type="double" value="0.090"/>
+        <value type="double" value="0.106"/>
+        <value type="double" value="0.940"/>
+      </property>
+      <property name="plugin-ids" type="array">
+        <value type="int" value="1"/>
+        <value type="int" value="3"/>
+        <value type="int" value="2"/>
+        <value type="int" value="4"/>
+        <value type="int" value="5"/>
+        <value type="int" value="6"/>
+        <value type="int" value="7"/>
+      </property>
+    </property>
+  </property>
+  <property name="plugins" type="empty">
+    <property name="plugin-1" type="string" value="whiskermenu">
+      <property name="button-icon" type="string" value="bytwx-logo"/>
+      <property name="button-title" type="string" value="BytwX"/>
+      <property name="show-button-title" type="bool" value="true"/>
+      <property name="show-button-icon" type="bool" value="true"/>
+      <property name="button-single-row" type="bool" value="true"/>
+      <property name="launcher-show-name" type="bool" value="true"/>
+      <property name="launcher-show-description" type="bool" value="true"/>
+      <property name="launcher-show-tooltip" type="bool" value="true"/>
+      <property name="launcher-icon-size" type="int" value="2"/>
+      <property name="category-icon-size" type="int" value="1"/>
+      <property name="view-mode" type="int" value="0"/>
+      <property name="default-category" type="int" value="0"/>
+      <property name="category-show-name" type="bool" value="true"/>
+      <property name="menu-width" type="int" value="500"/>
+      <property name="menu-height" type="int" value="540"/>
+      <property name="menu-opacity" type="int" value="97"/>
+      <property name="favorites" type="array">
+        <value type="string" value="firefox.desktop"/>
+        <value type="string" value="thunar.desktop"/>
+        <value type="string" value="xfce4-terminal.desktop"/>
+        <value type="string" value="xed.desktop"/>
+        <value type="string" value="bytwx-center.desktop"/>
+        <value type="string" value="bytwx-update.desktop"/>
+        <value type="string" value="bytwx-security.desktop"/>
+        <value type="string" value="bytwx-clean.desktop"/>
+        <value type="string" value="bytwx-info.desktop"/>
+        <value type="string" value="mintwelcome.desktop"/>
+        <value type="string" value="xfce4-settings-manager.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-2" type="string" value="tasklist">
+      <property name="grouping" type="bool" value="true"/>
+      <property name="include-all-workspaces" type="bool" value="false"/>
+      <property name="flat-buttons" type="bool" value="true"/>
+      <property name="show-labels" type="bool" value="true"/>
+      <property name="show-handle" type="bool" value="false"/>
+      <property name="show-tooltips" type="bool" value="true"/>
+    </property>
+    <property name="plugin-3" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="browser.desktop"/>
+        <value type="string" value="filemanager.desktop"/>
+        <value type="string" value="terminal.desktop"/>
+        <value type="string" value="editor.desktop"/>
+        <value type="string" value="media.desktop"/>
+        <value type="string" value="bytwx-center.desktop"/>
+        <value type="string" value="bytwx-security.desktop"/>
+        <value type="string" value="settings.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-4" type="string" value="separator">
+      <property name="expand" type="bool" value="true"/>
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-5" type="string" value="pager">
+      <property name="miniature-view" type="bool" value="false"/>
+      <property name="workspace-scroll" type="bool" value="false"/>
+    </property>
+    <property name="plugin-6" type="string" value="systray">
+      <property name="names-visible" type="array"/>
+    </property>
+    <property name="plugin-7" type="string" value="clock">
+      <property name="mode" type="uint" value="2"/>
+      <property name="digital-layout" type="uint" value="3"/>
+      <property name="digital-time-format" type="string" value="%H:%M - %d/%m/%Y"/>
+      <property name="digital-time-font" type="string" value="Inter 10"/>
+      <property name="digital-format" type="string" value="%H:%M - %d/%m/%Y"/>
+      <property name="timezone" type="string" value="Asia/Ho_Chi_Minh"/>
+      <property name="tooltip-format" type="string" value="%A, %d/%m/%Y — %H:%M:%S (giờ Hà Nội)"/>
+    </property>
+  </property>
+</channel>

@@ -1,2 +1,6 @@
 # Buộc xuống dòng LF cho mọi file text — cấu hình Linux gãy nếu bị đổi thành CRLF trên Windows
 * text=auto eol=lf
+
+# Bộ con trỏ XCursor (file nhị phân "Xcur"): giữ nguyên byte, không đổi CRLF/LF
+cursors/** binary
+scripts/*.png binary

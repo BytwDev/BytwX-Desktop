@@ -1,15 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- BytwX 0.2 — phím tắt kiểu hiện đại:
-       Super              mở menu Whisker
+<!-- BytwX 0.2 — phím tắt kiểu Windows 11 (KHÔNG còn gán riêng phím Super trần):
+       Super + Space      mở menu BytwX (Whisker, căn giữa màn hình như Start của Windows 11)
        Super + E          mở Thunar
        Super + Shift + S  chụp vùng màn hình (flameshot)
        Super + L          khóa màn hình
        Ctrl + Alt + T     mở terminal
+     Vì sao bỏ "<Super>" trần: XFCE bắt phím Super_L ngay khi vừa nhấn (grab modifier 0), nên mọi
+     tổ hợp Super+E / Super+L / Super+Shift+S bị menu "ăn" mất phím — bấm Super+E lại mở menu.
+     Giờ Start mở bằng nút logo BytwX trên taskbar hoặc Super+Space; các tổ hợp Super còn lại chạy ổn.
      Chỉ khai báo nhóm "custom"; phím mặc định của xfwm4 (Alt+F4, Alt+Tab...) vẫn giữ nguyên. -->
 <channel name="xfce4-keyboard-shortcuts" version="1.0">
   <property name="commands" type="empty">
     <property name="custom" type="empty">
-      <property name="&lt;Super&gt;" type="string" value="xfce4-popup-whiskermenu"/>
+      <property name="&lt;Super&gt;space" type="string" value="xfce4-popup-whiskermenu --center"/>
       <property name="&lt;Super&gt;e" type="string" value="exo-open --launch FileManager"/>
       <property name="&lt;Super&gt;&lt;Shift&gt;s" type="string" value="flameshot gui"/>
       <property name="&lt;Super&gt;l" type="string" value="xflock4"/>

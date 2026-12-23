@@ -1,0 +1,13 @@
+# BytwX 0.2 — cấu hình xfce4-docklike-plugin cho plugin-3 (bố cục win11-docklike).
+# App ghim (desktop ID, phân tách bằng ';') + kích thước icon 32px cho vừa taskbar 44px.
+# Chỉ có tác dụng khi gói xfce4-docklike-plugin được cài; nếu không, BytwX dùng tasklist icon-only.
+[user]
+pinned=firefox.desktop;thunar.desktop;xfce4-terminal.desktop;xed.desktop;celluloid.desktop;bytwx-center.desktop;bytwx-security.desktop;xfce4-settings-manager.desktop;
+iconSize=32
+indicatorStyle=0
+indicatorColorFromTheme=true
+indicatorOrientation=0
+showPreviews=false
+middleButtonBehavior=1
+onlyDisplayScreen=true
+onlyDisplayVisible=false

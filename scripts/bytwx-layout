@@ -1,0 +1,132 @@
+#!/usr/bin/env bash
+# language: bash · file: BytwX-Desktop/scripts/bytwx-layout · target: /usr/local/bin/bytwx-layout
+# BytwX 0.2 — đổi bố cục taskbar / sáng-tối cho NGƯỜI DÙNG HIỆN TẠI (không cần root).
+#
+# Cách dùng:
+#   bytwx-layout win11        # taskbar đáy 44px kiểu Windows 11 (mặc định)
+#   bytwx-layout docklike     # như win11 nhưng dùng xfce4-docklike-plugin (nếu đã cài)
+#   bytwx-layout traditional  # panel trên cùng kiểu Linux Mint XFCE
+#   bytwx-layout dark|light   # đổi GTK theme + icon + xfwm4 (light cần theme Fluent-Light/Fluent)
+#   bytwx-layout status       # xem đang dùng gì
+#
+# Nguyên tắc an toàn: trước khi ghi đè ~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml
+# luôn sao lưu bản cũ (đuôi .bak-<thời gian>). Không đụng /etc/skel, không cần quyền root.
+# Bố cục gốc nằm ở /usr/share/bytwx/layouts/*.xml (build.sh chép từ BytwX-Desktop/layouts/).
+set -euo pipefail
+
+LAYOUT_DIR="${BYTWX_LAYOUT_DIR:-/usr/share/bytwx/layouts}"
+CFG="${XDG_CONFIG_HOME:-$HOME/.config}"
+PANEL_DIR="$CFG/xfce4/xfconf/xfce-perchannel-xml"
+PANEL_XML="$PANEL_DIR/xfce4-panel.xml"
+DOCKLIKE_DESKTOP="$(ls /usr/lib/*/xfce4/panel/plugins/docklike.desktop \
+                       /usr/lib/xfce4/panel/plugins/docklike.desktop 2>/dev/null | head -n1 || true)"
+
+say()  { printf '%s\n' "$*"; }
+warn() { printf '[bytwx-layout][CẢNH BÁO] %s\n' "$*" >&2; }
+die()  { printf '[bytwx-layout][LỖI] %s\n' "$*" >&2; exit 1; }
+
+apply_panel() {
+  local mode="$1" src
+  case "$mode" in
+    win11)       src="$LAYOUT_DIR/win11.xml" ;;
+    docklike)    src="$LAYOUT_DIR/win11-docklike.xml" ;;
+    traditional) src="$LAYOUT_DIR/traditional.xml" ;;
+  esac
+  if [ "$mode" = "docklike" ] && [ -z "$DOCKLIKE_DESKTOP" ]; then
+    warn "Chưa cài xfce4-docklike-plugin — dùng bố cục win11 (tasklist icon-only)."
+    mode="win11"; src="$LAYOUT_DIR/win11.xml"
+  fi
+  [ -s "$src" ] || die "Không thấy file bố cục: $src"
+  mkdir -p "$PANEL_DIR"
+  if [ -f "$PANEL_XML" ]; then
+    cp -a "$PANEL_XML" "$PANEL_XML.bak-$(date +%Y%m%d-%H%M%S)"
+  fi
+  install -m 0644 "$src" "$PANEL_XML"
+  # xfce4-panel tự nạp lại khi file XML đổi; gọi thêm nếu đang chạy phiên X.
+  if command -v xfce4-panel >/dev/null 2>&1 && [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then
+    (xfce4-panel --restart >/dev/null 2>&1 &) || true
+  fi
+  say "Đã chuyển bố cục taskbar sang: $mode (đã sao lưu bản cũ trong $PANEL_DIR)."
+  if [ "$mode" = "docklike" ]; then
+    say "Ghim/bỏ ghim app: chuột phải vào icon trên dock hoặc Preferences của plugin Docklike Taskbar."
+  fi
+}
+
+has_dir() { [ -d "/usr/share/themes/$1" ] || [ -d "$HOME/.themes/$1" ]; }
+
+set_theme_key() {
+  # Ghi 1 khóa xfconf nếu tiến trình xfconfd đang chạy; nếu không, sửa trực tiếp XML.
+  local channel="$1" prop="$2" value="$3" xml="$PANEL_DIR/$1.xml"
+  case "$channel" in
+    xsettings) xml="$PANEL_DIR/xsettings.xml" ;;
+    xfwm4)     xml="$PANEL_DIR/xfwm4.xml" ;;
+  esac
+  if command -v xfconf-query >/dev/null 2>&1 && \
+     xfconf-query -c "$channel" -p "$prop" -s "$value" >/dev/null 2>&1; then
+    return 0
+  fi
+  # Dự phòng: sửa XML theo tên property (đủ dùng khi chạy ngoài phiên đồ họa).
+  local key="${prop##*/}"
+  [ -f "$xml" ] || return 0
+  python3 - "$xml" "$key" "$value" <<'PY' 2>/dev/null || true
+import sys, xml.etree.ElementTree as ET
+path, key, val = sys.argv[1:4]
+tree = ET.parse(path); root = tree.getroot()
+for el in root.iter("property"):
+    if el.get("name") == key:
+        el.set("value", val)
+tree.write(path, encoding="UTF-8", xml_declaration=True)
+PY
+}
+
+apply_mode() {
+  local mode="$1" gtk icon wm
+  if [ "$mode" = "dark" ]; then
+    gtk="BytwX-Fluent-Dark"; icon="Fluent-dark"; wm="BytwX-Fluent-Dark"
+  else
+    icon="Fluent"
+    # Theme sáng của Fluent có tên "Fluent" (bản light mặc định) hoặc "Fluent-Light" tùy phiên bản build
+    if   has_dir "BytwX-Fluent-Light"; then gtk="BytwX-Fluent-Light"; wm="BytwX-Fluent-Light"
+    elif has_dir "Fluent-Light";       then gtk="Fluent-Light";       wm="Fluent-Light"
+    elif has_dir "Fluent";             then gtk="Fluent";             wm="Fluent"
+    else
+      die "Chưa có theme sáng Fluent (chỉ mới build bản tối). Hãy giữ 'dark' hoặc cài thêm gói theme sáng."
+    fi
+  fi
+  has_dir "$gtk" || die "Không thấy theme '$gtk' trong /usr/share/themes — chạy lại 'bytwx-layout dark' sau khi cài gói theme."
+  [ -d "/usr/share/icons/$icon" ] || die "Không thấy bộ icon '$icon' trong /usr/share/icons."
+  [ "$gtk" = "Fluent" ] || [ -d "/usr/share/themes/$gtk" ] || [ -d "$HOME/.themes/$gtk" ] || true
+  set_theme_key xsettings /Net/ThemeName "$gtk"
+  set_theme_key xsettings /Net/IconThemeName "$icon"
+  set_theme_key xfwm4 /general/theme "$wm"
+  # GTK4/libadwaita đọc symlink trong ~/.config/gtk-4.0 (customize.sh tạo sẵn cho /etc/skel).
+  local g4="$HOME/.config/gtk-4.0" src4="/usr/share/themes/$gtk/gtk-4.0"
+  if [ -d "$src4" ]; then
+    mkdir -p "$g4"
+    for f in gtk.css gtk-dark.css assets; do
+      [ -e "$src4/$f" ] && ln -sfn "$src4/$f" "$g4/$f"
+    done
+  fi
+  say "Đã đổi giao diện sang: $mode (GTK=$gtk, icon=$icon, xfwm4=$wm)."
+}
+
+[ $# -ge 1 ] || { sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 0; }
+case "${1:-}" in
+  win11|docklike|traditional) apply_panel "$1" ;;
+  dark|light)                 apply_mode "$1" ;;
+  status)
+    say "File panel : $PANEL_XML"
+    if [ -f "$PANEL_XML" ]; then
+      grep -o 'value="\(win11\|docklike\|traditional\)"' "$PANEL_XML" >/dev/null 2>&1 || true
+      if grep -q 'value="docklike"' "$PANEL_XML"; then say "Bố cục     : win11-docklike"
+      elif grep -q 'plugin-6' "$PANEL_XML" && grep -q 'name="pager"' "$PANEL_XML"; then say "Bố cục     : traditional"
+      elif grep -q 'name="pager"' "$PANEL_XML"; then say "Bố cục     : traditional"
+      else say "Bố cục     : win11 (tasklist icon-only)"; fi
+    else say "Bố cục     : (chưa có file panel)"; fi
+    command -v xfconf-query >/dev/null 2>&1 && \
+      say "Theme      : $(xfconf-query -c xsettings -p /Net/ThemeName 2>/dev/null || echo '?') · icon $(xfconf-query -c xsettings -p /Net/IconThemeName 2>/dev/null || echo '?')" || true
+    say "Docklike   : ${DOCKLIKE_DESKTOP:-chưa cài (dùng win11)}"
+    ;;
+  -h|--help|help) sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) die "Tham số không hợp lệ: $1 (dùng: win11 | docklike | traditional | dark | light | status)" ;;
+esac

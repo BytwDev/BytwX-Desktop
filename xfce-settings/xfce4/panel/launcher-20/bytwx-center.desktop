@@ -1,9 +1,0 @@
-﻿[Desktop Entry]
-Version=1.0
-Type=Application
-Name=BytwX Center
-Name[vi]=BytwX Center
-Exec=bytwx-center
-Icon=bytwx-logo
-StartupNotify=true
-Terminal=false

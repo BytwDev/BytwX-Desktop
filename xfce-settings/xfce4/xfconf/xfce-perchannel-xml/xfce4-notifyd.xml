@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BytwX 0.2 — thông báo (xfce4-notifyd): theme "Default" = bám theo GTK theme Fluent Dark
+     (nền than, bo góc, chữ sáng), không chặn thông báo, tự xóa sau ~6 giây.
+     Chỉ ghi các khóa xfce4-notifyd thực sự đọc; khóa lạ (nếu có) bị bỏ qua an toàn. -->
+<channel name="xfce4-notifyd" version="1.0">
+  <property name="theme" type="string" value="Default"/>
+  <property name="do-not-disturb" type="bool" value="false"/>
+  <property name="expire-timeout" type="int" value="6"/>
+  <property name="icon-size" type="int" value="48"/>
+  <property name="log-level" type="int" value="0"/>
+  <property name="primary-monitor" type="int" value="0"/>
+  <property name="application-name" type="string" value="BytwX"/>
+</channel>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BytwX 0.2 — Bố cục "win11-docklike": giống win11.xml nhưng vùng giữa dùng plugin
+     xfce4-docklike-plugin (app ghim + app đang chạy gộp chung một hàng icon, có chấm chỉ báo,
+     gần với taskbar Windows 11 nhất). Chỉ dùng khi hệ thống THỰC SỰ có gói xfce4-docklike-plugin
+     (customize.sh kiểm tra /usr/lib/*/xfce4/panel/plugins/docklike.desktop rồi mới chép file này
+     đè lên xfce4-panel.xml). Danh sách app ghim nằm ở ~/.config/xfce4/panel/docklike-3.rc.
+     Plugin-ids: 1 Whisker | 2 giãn | 3 docklike | 4 giãn | 5 systray | 6 đồng hồ 2 dòng. -->
+<channel name="xfce4-panel" version="1.0">
+  <property name="configver" type="int" value="2"/>
+  <property name="panels" type="empty">
+    <property name="panel-1" type="empty">
+      <property name="position" type="string" value="p=10;x=0;y=0"/>
+      <property name="position-locked" type="bool" value="true"/>
+      <property name="length" type="uint" value="100"/>
+      <property name="size" type="uint" value="44"/>
+      <property name="mode" type="uint" value="0"/>
+      <property name="autohide-behavior" type="uint" value="0"/>
+      <property name="enter-opacity" type="uint" value="100"/>
+      <property name="leave-opacity" type="uint" value="100"/>
+      <property name="background-style" type="uint" value="1"/>
+      <property name="background-rgba" type="array">
+        <value type="double" value="0.086"/>
+        <value type="double" value="0.090"/>
+        <value type="double" value="0.106"/>
+        <value type="double" value="0.960"/>
+      </property>
+      <property name="plugin-ids" type="array">
+        <value type="int" value="1"/>
+        <value type="int" value="2"/>
+        <value type="int" value="3"/>
+        <value type="int" value="4"/>
+        <value type="int" value="5"/>
+        <value type="int" value="6"/>
+      </property>
+    </property>
+  </property>
+  <property name="plugins" type="empty">
+    <property name="plugin-1" type="string" value="whiskermenu">
+      <property name="button-icon" type="string" value="bytwx-logo"/>
+      <property name="button-title" type="string" value="BytwX"/>
+      <property name="show-button-title" type="bool" value="false"/>
+      <property name="show-button-icon" type="bool" value="true"/>
+      <property name="button-single-row" type="bool" value="true"/>
+      <property name="launcher-show-name" type="bool" value="true"/>
+      <property name="launcher-show-description" type="bool" value="false"/>
+      <property name="launcher-show-tooltip" type="bool" value="true"/>
+      <property name="launcher-icon-size" type="int" value="3"/>
+      <property name="category-icon-size" type="int" value="2"/>
+      <property name="view-mode" type="int" value="1"/>
+      <property name="default-category" type="int" value="1"/>
+      <property name="category-show-name" type="bool" value="true"/>
+      <property name="menu-width" type="int" value="560"/>
+      <property name="menu-height" type="int" value="600"/>
+      <property name="menu-opacity" type="int" value="97"/>
+      <property name="favorites" type="array">
+        <value type="string" value="firefox.desktop"/>
+        <value type="string" value="thunar.desktop"/>
+        <value type="string" value="xfce4-terminal.desktop"/>
+        <value type="string" value="xed.desktop"/>
+        <value type="string" value="bytwx-center.desktop"/>
+        <value type="string" value="bytwx-update.desktop"/>
+        <value type="string" value="bytwx-security.desktop"/>
+        <value type="string" value="bytwx-clean.desktop"/>
+        <value type="string" value="bytwx-info.desktop"/>
+        <value type="string" value="mintwelcome.desktop"/>
+        <value type="string" value="xfce4-settings-manager.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-2" type="string" value="separator">
+      <property name="expand" type="bool" value="true"/>
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-3" type="string" value="docklike"/>
+    <property name="plugin-4" type="string" value="separator">
+      <property name="expand" type="bool" value="true"/>
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-5" type="string" value="systray">
+      <property name="names-visible" type="array"/>
+    </property>
+    <property name="plugin-6" type="string" value="clock">
+      <property name="mode" type="uint" value="2"/>
+      <property name="digital-layout" type="uint" value="1"/>
+      <property name="digital-time-format" type="string" value="%H:%M"/>
+      <property name="digital-time-font" type="string" value="Inter Bold 10"/>
+      <property name="digital-date-format" type="string" value="%d/%m/%Y"/>
+      <property name="digital-date-font" type="string" value="Inter 8"/>
+      <property name="digital-format" type="string" value="%H:%M - %d/%m/%Y"/>
+      <property name="timezone" type="string" value="Asia/Ho_Chi_Minh"/>
+      <property name="tooltip-format" type="string" value="%A, %d/%m/%Y — %H:%M:%S (giờ Hà Nội)"/>
+    </property>
+  </property>
+</channel>

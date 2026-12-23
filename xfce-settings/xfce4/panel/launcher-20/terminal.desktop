@@ -1,9 +1,0 @@
-﻿[Desktop Entry]
-Version=1.0
-Type=Application
-Name=Terminal
-Name[vi]=Terminal
-Exec=xfce4-terminal
-Icon=utilities-terminal
-StartupNotify=true
-Terminal=false
