@@ -1,24 +1,9 @@
 #!/usr/bin/env bash
 # language: bash · file: BytwX-Desktop/scripts/bytwx-effects · target: /usr/local/bin/bytwx-effects
-# BytwX 0.2 — 3 preset hiệu ứng kiểu Windows 11, cho NGƯỜI DÙNG HIỆN TẠI:
-#
-#   bytwx-effects light    # NHẲ: dùng compositor xfwm4 gốc (hoặc tắt hẳn) — 0 lag, hợp VirtualBox/Game/pin yếu
-#   bytwx-effects smooth   # MƯỢT (mặc định máy thật): picom bo góc 10 + bóng mềm + fade + animations, KHÔNG blur
-#   bytwx-effects blur     # KÍNH MỜ (đẹp tối đa): mượt + dual_kawase blur cho terminal/menu/thông báo/taskbar
-#   bytwx-effects off      # = light (giữ tương thích bản cũ)
-#   bytwx-effects on       # = smooth (giữ tương thích bản cũ)
-#   bytwx-effects status   # xem preset + trạng thái picom / compositor
-#   bytwx-effects start-bg # (nội bộ, autostart) khởi động picom theo preset đã chọn
-#
-# Chi tiết kỹ thuật:
-# - Chỉ MỘT compositor chạy: bật picom => tắt compositor xfwm4 (ngược lại bật lại).
-# - picom bản CŨ trong kho APT chưa có animations (có ở picom v12+): script kiểm tra
-#   `picom --version`, dùng bản "-compat.conf" (bỏ animations) khi cần; nếu picom vẫn
-#   từ chối cấu hình (thoát ngay) thì tự thử bản compat rồi mới báo lỗi.
-# - Tốc độ vàng 120–180ms: fade-delta/stiffness trong cấu hình được chỉnh theo mốc đó,
-#   không dùng hiệu ứng 300–400ms (bị rề rà).
-# - Cấu hình picom: /etc/xdg/bytwx/picom/<preset>.conf (ghi đè bằng ~/.config/bytwx/picom/<preset>.conf).
-# - Lựa chọn preset lưu ở ~/.config/bytwx/effects.preset (bytwx-desktop-fallback đọc file này).
+# BytwX 0.2 — 3 preset hiệu ứng: light (xfwm4) · smooth (picom) · blur (picom + kính mờ)
+#   bytwx-effects light | smooth | blur | status   (on = smooth, off = light giữ tương thích)
+#   start-bg: nội bộ cho autostart. Preset lưu ở ~/.config/bytwx/effects.preset.
+# picom < v12 thiếu animations → tự dùng bản -compat.conf. Chỉ một compositor chạy tại một thời điểm.
 set -uo pipefail
 
 CFG_DIR_SYS="/etc/xdg/bytwx/picom"
@@ -102,7 +87,12 @@ try_start_picom() {
   [ -n "$conf" ] && [ -f "$conf" ] && extra=(--config "$conf")
   picom "${extra[@]}" --daemon --detect-client-opacity >/dev/null 2>&1 || \
     picom "${extra[@]}" -b >/dev/null 2>&1 || true
-  sleep 1
+  local i=0
+  while [ "$i" -lt 40 ]; do
+    pgrep -x picom >/dev/null 2>&1 && return 0
+    sleep 0.1
+    i=$((i + 1))
+  done
   pgrep -x picom >/dev/null 2>&1
 }
 
@@ -123,7 +113,13 @@ start_preset() {
     say "Đã chọn preset '$preset' — picom sẽ bật ở lần đăng nhập sau (hiện không có phiên đồ họa)."
     return 0
   fi
-  conf="$(resolve_conf "$preset" || true)"
+  if ! conf="$(resolve_conf "$preset")"; then
+    warn "Không thấy cấu hình picom cho preset '$preset' (thiếu /etc/xdg/bytwx/picom/$preset.conf)."
+    warn "Quay về preset light (compositor xfwm4)."
+    compositor_on
+    save_preset light
+    return 1
+  fi
   if try_start_picom "$conf"; then
     write_autostart; save_preset "$preset"
     return 0
@@ -152,7 +148,15 @@ stop_picom() {
   remove_autostart
 }
 
-case "${1:-}" in
+ARG="${1:-}"
+case "$ARG" in
+  light|off|on|smooth|blur|start-bg|status|-h|--help|help) ;;
+  *)
+    say "Cách dùng: bytwx-effects light | smooth | blur | status"
+    say "  light = compositor xfwm4 (máy yếu/VM) · smooth = picom · blur = picom + kính mờ"
+    exit 1 ;;
+esac
+case "$ARG" in
   light|off)
     stop_picom
     compositor_on
@@ -182,7 +186,11 @@ case "${1:-}" in
       smooth|blur)
         pgrep -x picom >/dev/null 2>&1 && exit 0
         compositor_off
-        conf="$(resolve_conf "$local_preset" || true)"
+        conf="$(resolve_conf "$local_preset")" || {
+          warn "Không thấy cấu hình picom cho preset '$local_preset' — dùng compositor xfwm4."
+          compositor_on
+          exit 0
+        }
         try_start_picom "$conf" || compositor_on
         ;;
       *) compositor_on ;;
@@ -203,10 +211,8 @@ case "${1:-}" in
     command -v xfconf-query >/dev/null 2>&1 && \
       say "xfwm4 use_compositing: $(xfconf-query -c xfwm4 -p /general/use_compositing 2>/dev/null || echo '?')" || true
     ;;
-  -h|--help|help|"")
-    sed -n '2,30p' "$0" | sed 's/^# \{0,1\}//'
+  -h|--help|help)
+    say "bytwx-effects light | smooth | blur | status"
+    say "  light: compositor xfwm4 (máy yếu/VM) · smooth: picom · blur: picom + kính mờ"
     ;;
-  *)
-    warn "Tham số không hợp lệ: $1 (dùng: light | smooth | blur | on | off | status)"
-    exit 2 ;;
 esac

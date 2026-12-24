@@ -40,12 +40,17 @@ apply_panel() {
   mkdir -p "$PANEL_DIR"
   if [ -f "$PANEL_XML" ]; then
     cp -a "$PANEL_XML" "$PANEL_XML.bak-$(date +%Y%m%d-%H%M%S)"
+    # Chỉ giữ tối đa 3 bản sao lưu mới nhất (tên có mốc thời gian nên sort = mới nhất trước)
+    find "$PANEL_DIR" -maxdepth 1 -name "$(basename "$PANEL_XML").bak-*" 2>/dev/null \
+      | sort -r | tail -n +4 | xargs -r -d '\n' rm -f
   fi
   install -m 0644 "$src" "$PANEL_XML"
   local cur_mode="dark"
   [ -f "$HOME/.config/bytwx/theme.mode" ] && cur_mode="$(head -n1 "$HOME/.config/bytwx/theme.mode" 2>/dev/null || echo dark)"
   if [ "$cur_mode" = "light" ]; then
-    sed -i 's/name="button-icon" type="string" value="[^"]*"/name="button-icon" type="string" value="bytwx-logo"/' "$PANEL_XML" 2>/dev/null || true
+    if ! panel_xml_logo "bytwx-logo"; then
+      warn "Không đổi được logo sáng trong $PANEL_XML — file XML có thể lỗi."
+    fi
   fi
   # xfce4-panel tự nạp lại khi file XML đổi; gọi thêm nếu đang chạy phiên X.
   if command -v xfce4-panel >/dev/null 2>&1 && [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then
@@ -84,6 +89,25 @@ tree.write(path, encoding="UTF-8", xml_declaration=True)
 PY
 }
 
+panel_xml_logo() {
+  # Đổi logo Whisker trong xfce4-panel.xml: ElementTree, ghi file tạm rồi os.replace (an toàn hơn sed).
+  python3 - "$PANEL_XML" "$1" <<'PY'
+import os, sys, tempfile, xml.etree.ElementTree as ET
+path, logo = sys.argv[1], sys.argv[2]
+tree = ET.parse(path)
+changed = False
+for el in tree.getroot().iter("property"):
+    if (el.get("name") or "") == "button-icon" and el.get("type") == "string":
+        el.set("value", logo)
+        changed = True
+if changed:
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path) or ".")
+    os.close(fd)
+    tree.write(tmp, encoding="UTF-8", xml_declaration=True)
+    os.replace(tmp, path)
+PY
+}
+
 panel_bg() {
   # Đổi nền taskbar (và logo Whisker) theo chế độ Sáng/Tối — không ghi cứng màu đen trên panel con.
   local mode="$1" logo r g b a
@@ -102,15 +126,29 @@ panel_bg() {
     xfconf-query -c xfce4-panel -p /plugins/plugin-1/button-icon -s "$logo" >/dev/null 2>&1 || true
   fi
   if [ -f "$PANEL_XML" ]; then
-    python3 - "$PANEL_XML" "$logo" "$r" "$g" "$b" "$a" <<'PY' 2>/dev/null || true
-import sys, re
+    if ! python3 - "$PANEL_XML" "$logo" "$r" "$g" "$b" "$a" <<'PY'
+import os, sys, tempfile, xml.etree.ElementTree as ET
 path, logo, r, g, b, a = sys.argv[1:7]
-s = open(path, encoding="utf-8").read()
-s = re.sub(r'(<property name="button-icon" type="string" value=")[^"]*(")', lambda m: m.group(1) + logo + m.group(2), s)
-s = re.sub(r'(<property name="background-rgba" type="array">\s*)\n?\s*<value type="double" value="[^"]*"/>\s*<value type="double" value="[^"]*"/>\s*<value type="double" value="[^"]*"/>\s*<value type="double" value="[^"]*"/>',
-           lambda m: m.group(1) + '\n        <value type="double" value="%s"/>\n        <value type="double" value="%s"/>\n        <value type="double" value="%s"/>\n        <value type="double" value="%s"/>' % (r, g, b, a), s)
-open(path, "w", encoding="utf-8", newline="\n").write(s)
+tree = ET.parse(path)
+changed = False
+for el in tree.getroot().iter("property"):
+    name = el.get("name") or ""
+    if name == "button-icon" and el.get("type") == "string":
+        el.set("value", logo)
+        changed = True
+    elif name == "background-rgba" and el.get("type") == "array":
+        for v, c in zip(el.findall("value"), (r, g, b, a)):
+            v.set("value", c)
+        changed = True
+if changed:
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path) or ".")
+    os.close(fd)
+    tree.write(tmp, encoding="UTF-8", xml_declaration=True)
+    os.replace(tmp, path)
 PY
+    then
+      warn "Không cập nhật được $PANEL_XML (file XML lỗi?) — giao diện có thể lệch Sáng/Tối."
+    fi
   fi
 }
 
