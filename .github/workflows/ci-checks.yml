@@ -60,7 +60,6 @@ jobs:
             layouts/win11.xml layouts/win11-docklike.xml layouts/traditional.xml \
             configs/picom/smooth.conf configs/picom/blur.conf \
             configs/bytwx-palette.css configs/bytwx-palette-light.css \
-            cursors/BytwX-Cursor-Dark/cursor.theme cursors/BytwX-Cursor-Light/cursor.theme \
             branding/logo/bytwx-logo-white-256.png icons/hicolor/256x256/apps/bytwx-logo-white.png \
             skel/Desktop/cai-dat-bytwx.desktop skel/Desktop/may-tinh-nay.desktop \
             skel/Desktop-live/cai-dat-len-may.desktop \
@@ -72,16 +71,11 @@ jobs:
             lightdm/slick-greeter.conf; do
             [ -s "$f" ] || { echo "::error::Thiếu tài nguyên bắt buộc: $f"; FAIL=1; }
           done
-          # Con trỏ phải có file cursor thật + đủ bí danh chuẩn Freedesktop
-          for c in BytwX-Cursor-Dark BytwX-Cursor-Light; do
-            n="$(find "cursors/$c/cursors" -maxdepth 1 -type f 2>/dev/null | wc -l)"
-            [ "$n" -gt 0 ] || { echo "::error::Theme con trỏ $c rỗng"; FAIL=1; }
-            for a in default pointer text copy alias cell context-menu vertical-text \
-                     zoom-in zoom-out dnd-copy dnd-link dnd-ask nwse-resize nesw-resize \
-                     grab grabbing not-allowed col-resize row-resize; do
-              [ -s "cursors/$c/cursors/$a" ] || { echo "::error::$c thiếu con trỏ $a"; FAIL=1; }
-            done
-          done
+          # KHÔNG đóng gói lại cursor Concept 3 (giấy phép cấm phân phối lại) — dùng Bibata qua APT
+          if [ -d cursors ]; then
+            echo "::error::Thư mục cursors/ không được chứa gói con trỏ có bản quyền (dùng bibata-cursor-theme)"
+            FAIL=1
+          fi
           # Không được còn tên launcher giả kiểu cũ
           for old in browser filemanager terminal editor media settings; do
             [ ! -e "xfce-settings/xfce4/panel/launcher-3/$old.desktop" ] \

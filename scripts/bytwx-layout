@@ -42,6 +42,11 @@ apply_panel() {
     cp -a "$PANEL_XML" "$PANEL_XML.bak-$(date +%Y%m%d-%H%M%S)"
   fi
   install -m 0644 "$src" "$PANEL_XML"
+  local cur_mode="dark"
+  [ -f "$HOME/.config/bytwx/theme.mode" ] && cur_mode="$(head -n1 "$HOME/.config/bytwx/theme.mode" 2>/dev/null || echo dark)"
+  if [ "$cur_mode" = "light" ]; then
+    sed -i 's/name="button-icon" type="string" value="[^"]*"/name="button-icon" type="string" value="bytwx-logo"/' "$PANEL_XML" 2>/dev/null || true
+  fi
   # xfce4-panel tự nạp lại khi file XML đổi; gọi thêm nếu đang chạy phiên X.
   if command -v xfce4-panel >/dev/null 2>&1 && [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then
     (xfce4-panel --restart >/dev/null 2>&1 &) || true
@@ -79,6 +84,36 @@ tree.write(path, encoding="UTF-8", xml_declaration=True)
 PY
 }
 
+panel_bg() {
+  # Đổi nền taskbar (và logo Whisker) theo chế độ Sáng/Tối — không ghi cứng màu đen trên panel con.
+  local mode="$1" logo r g b a
+  if [ "$mode" = "dark" ]; then
+    logo="bytwx-logo-white"; r="0.086"; g="0.090"; b="0.106"; a="0.940"   # #16171b
+  else
+    logo="bytwx-logo"; r="0.953"; g="0.953"; b="0.953"; a="0.940"          # #f3f3f3
+  fi
+  if command -v xfconf-query >/dev/null 2>&1 && [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then
+    if xfconf-query -c xfce4-panel -p /panels/panel-1/background-rgba >/dev/null 2>&1; then
+      xfconf-query -c xfce4-panel -p /panels/panel-1/background-rgba -s "$r" -s "$g" -s "$b" -s "$a" >/dev/null 2>&1 || true
+    else
+      xfconf-query -c xfce4-panel -p /panels/panel-1/background-rgba -n -t double -t double -t double -t double \
+        -s "$r" -s "$g" -s "$b" -s "$a" >/dev/null 2>&1 || true
+    fi
+    xfconf-query -c xfce4-panel -p /plugins/plugin-1/button-icon -s "$logo" >/dev/null 2>&1 || true
+  fi
+  if [ -f "$PANEL_XML" ]; then
+    python3 - "$PANEL_XML" "$logo" "$r" "$g" "$b" "$a" <<'PY' 2>/dev/null || true
+import sys, re
+path, logo, r, g, b, a = sys.argv[1:7]
+s = open(path, encoding="utf-8").read()
+s = re.sub(r'(<property name="button-icon" type="string" value=")[^"]*(")', lambda m: m.group(1) + logo + m.group(2), s)
+s = re.sub(r'(<property name="background-rgba" type="array">\s*)\n?\s*<value type="double" value="[^"]*"/>\s*<value type="double" value="[^"]*"/>\s*<value type="double" value="[^"]*"/>\s*<value type="double" value="[^"]*"/>',
+           lambda m: m.group(1) + '\n        <value type="double" value="%s"/>\n        <value type="double" value="%s"/>\n        <value type="double" value="%s"/>\n        <value type="double" value="%s"/>' % (r, g, b, a), s)
+open(path, "w", encoding="utf-8", newline="\n").write(s)
+PY
+  fi
+}
+
 apply_mode() {
   local mode="$1" gtk icon wm
   if [ "$mode" = "dark" ]; then
@@ -95,10 +130,10 @@ apply_mode() {
   fi
   has_dir "$gtk" || die "Không thấy theme '$gtk' trong /usr/share/themes — chạy lại 'bytwx-layout dark' sau khi cài gói theme."
   [ -d "/usr/share/icons/$icon" ] || die "Không thấy bộ icon '$icon' trong /usr/share/icons."
-  [ "$gtk" = "Fluent" ] || [ -d "/usr/share/themes/$gtk" ] || [ -d "$HOME/.themes/$gtk" ] || true
   set_theme_key xsettings /Net/ThemeName "$gtk"
   set_theme_key xsettings /Net/IconThemeName "$icon"
   set_theme_key xfwm4 /general/theme "$wm"
+  set_theme_key xsettings /Gtk/CursorThemeName "Bibata-Modern-Ice"
   # GTK4/libadwaita đọc symlink trong ~/.config/gtk-4.0 (customize.sh tạo sẵn cho /etc/skel).
   local g4="$HOME/.config/gtk-4.0" src4="/usr/share/themes/$gtk/gtk-4.0"
   if [ -d "$src4" ]; then
@@ -107,7 +142,15 @@ apply_mode() {
       [ -e "$src4/$f" ] && ln -sfn "$src4/$f" "$g4/$f"
     done
   fi
-  say "Đã đổi giao diện sang: $mode (GTK=$gtk, icon=$icon, xfwm4=$wm)."
+  # Qt: QT_QPA_PLATFORMTHEME=gtk3 trong /etc/environment nên app Qt tự theo GTK (kể cả màu Sáng/Tối).
+  # Flatpak: ghi đè GTK_THEME cho từng app Flatpak đã cài (không cần cài thêm gói).
+  if command -v flatpak >/dev/null 2>&1; then
+    flatpak override --user --env="GTK_THEME=$gtk" >/dev/null 2>&1 || true
+  fi
+  mkdir -p "$HOME/.config/bytwx"
+  printf '%s\n' "$mode" > "$HOME/.config/bytwx/theme.mode"
+  panel_bg "$mode"
+  say "Đã đổi giao diện sang: $mode (GTK=$gtk, icon=$icon, xfwm4=$wm, taskbar + logo + Flatpak đồng bộ)."
 }
 
 [ $# -ge 1 ] || { sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 0; }

@@ -34,7 +34,7 @@
   </property>
   <property name="plugins" type="empty">
     <property name="plugin-1" type="string" value="whiskermenu">
-      <property name="button-icon" type="string" value="bytwx-logo"/>
+      <property name="button-icon" type="string" value="bytwx-logo-white"/>
       <property name="button-title" type="string" value="BytwX"/>
       <property name="show-button-title" type="bool" value="true"/>
       <property name="show-button-icon" type="bool" value="true"/>

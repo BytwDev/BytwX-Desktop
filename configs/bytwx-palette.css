@@ -7,7 +7,8 @@
    Dùng cả tên chuẩn Adwaita (theme_*, window_*, view_*, card_*) lẫn tên bytwx_* để mọi
    bản Fluent-gtk-theme đều nhận. */
 @define-color bytwx_window #202020;
-@define-color bytwx_sidebar #1c1c1c;
+@define-color bytwx_sidebar #202020;
+@define-color bytwx_outer #0e0e10;
 @define-color bytwx_card #2b2b2b;
 @define-color bytwx_card_hover #323232;
 @define-color bytwx_border rgba(255, 255, 255, 0.065);

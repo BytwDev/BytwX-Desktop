@@ -6,7 +6,7 @@
        Khi người dùng bật picom (bytwx-effects on), script tự đặt use_compositing=false
        để hai compositor không giành nhau (tránh nháy hình / mất bóng).
      - cycle_tabwin_mode=0 + cycle_preview=false : Alt+Tab gọn (chỉ icon, không preview lớn).
-     - 4 workspace tên "1 2 3 4". -->
+     - 4 workspace: Công việc / Học tập / Giải trí / Khác (Ctrl+Super+←/→). -->
 <channel name="xfwm4" version="1.0">
   <property name="general" type="empty">
     <property name="theme" type="string" value="BytwX-Fluent-Dark"/>
@@ -30,10 +30,10 @@
     <property name="snap_to_windows" type="bool" value="true"/>
     <property name="workspace_count" type="int" value="4"/>
     <property name="workspace_names" type="array">
-      <value type="string" value="1"/>
-      <value type="string" value="2"/>
-      <value type="string" value="3"/>
-      <value type="string" value="4"/>
+      <value type="string" value="Công việc"/>
+      <value type="string" value="Học tập"/>
+      <value type="string" value="Giải trí"/>
+      <value type="string" value="Khác"/>
     </property>
     <property name="scroll_workspaces" type="bool" value="true"/>
     <property name="wrap_windows" type="bool" value="true"/>

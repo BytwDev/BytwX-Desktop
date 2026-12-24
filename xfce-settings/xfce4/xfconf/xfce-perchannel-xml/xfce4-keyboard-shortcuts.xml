@@ -47,6 +47,10 @@
       <property name="&lt;Super&gt;KP_9" type="string" value="tile_up_right_key"/>
       <property name="&lt;Super&gt;KP_1" type="string" value="tile_down_left_key"/>
       <property name="&lt;Super&gt;KP_3" type="string" value="tile_down_right_key"/>
+      <property name="&lt;Primary&gt;&lt;Super&gt;Left" type="string" value="left_workspace_key"/>
+      <property name="&lt;Primary&gt;&lt;Super&gt;Right" type="string" value="right_workspace_key"/>
+      <property name="&lt;Super&gt;z" type="string" value="bytwx-snap"/>
+      <property name="&lt;Super&gt;&lt;Shift&gt;w" type="string" value="bytwx-widgets"/>
       <property name="&lt;Alt&gt;space" type="string" value=""/>
     </property>
   </property>

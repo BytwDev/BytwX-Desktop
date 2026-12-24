@@ -49,7 +49,7 @@ read_preset() {
   if [ -f "$PRESET_FILE" ]; then
     head -n1 "$PRESET_FILE" | tr -d '[:space:]'
   else
-    echo "smooth"
+    echo "light"
   fi
 }
 

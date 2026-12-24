@@ -29,6 +29,7 @@
         <value type="double" value="0.940"/>
       </property>
       <property name="plugin-ids" type="array">
+        <value type="int" value="9"/>
         <value type="int" value="1"/>
         <value type="int" value="2"/>
         <value type="int" value="3"/>
@@ -42,7 +43,7 @@
   </property>
   <property name="plugins" type="empty">
     <property name="plugin-1" type="string" value="whiskermenu">
-      <property name="button-icon" type="string" value="bytwx-logo"/>
+      <property name="button-icon" type="string" value="bytwx-logo-white"/>
       <property name="button-title" type="string" value="BytwX"/>
       <property name="show-button-title" type="bool" value="false"/>
       <property name="show-button-icon" type="bool" value="true"/>
@@ -114,5 +115,11 @@
       <property name="tooltip-format" type="string" value="%A, %d/%m/%Y — %H:%M:%S (giờ Hà Nội)"/>
     </property>
     <property name="plugin-8" type="string" value="showdesktop"/>
+    <!-- Góc trái taskbar: mở Bảng tiện ích (Thời tiết, Lịch, RAM/SSD) — chỉ chạy khi bấm, không tốn RAM nền -->
+    <property name="plugin-9" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="bytwx-widgets.desktop"/>
+      </property>
+    </property>
   </property>
 </channel>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- BytwX 0.2 — theme GTK Fluent Dark + icon Fluent-dark (kiểu Windows 11), font Inter,
-     font terminal JetBrains Mono, con trỏ BytwX-Cursor-Dark (chuyển từ bộ con trỏ Windows của Bytw
+     font terminal JetBrains Mono, con trỏ Bibata-Modern-Ice (chuyển từ bộ con trỏ Windows của Bytw
      bằng scripts/convert-windows-cursor.py), nút cửa sổ thu nhỏ/phóng to/đóng bên phải.
      LƯU Ý: customize.sh KIỂM TRA từng theme/icon/cursor/font có thật trong rootfs; thiếu mục nào
      thì thay bằng phương án dự phòng VÀ in cảnh báo rõ ràng (không im lặng quay về Adwaita).
@@ -15,7 +15,7 @@
   <property name="Gtk" type="empty">
     <property name="FontName" type="string" value="Inter 10"/>
     <property name="MonospaceFontName" type="string" value="JetBrains Mono 10"/>
-    <property name="CursorThemeName" type="string" value="BytwX-Cursor-Dark"/>
+    <property name="CursorThemeName" type="string" value="Bibata-Modern-Ice"/>
     <property name="CursorThemeSize" type="int" value="24"/>
     <property name="EnableAnimations" type="bool" value="true"/>
     <property name="DecorationLayout" type="string" value="menu:minimize,maximize,close"/>

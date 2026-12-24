@@ -14,7 +14,7 @@ BytwX-Desktop/
 │       │   ├── xfce4-panel.xml            # = layouts/win11.xml (taskbar dưới 44px, icon-only)
 │       │   ├── xfce4-desktop.xml          # nền bytwx-wallpaper.png (Zoomed, monitor0..3)
 │       │   ├── xfwm4.xml                  # theme BytwX-Fluent-Dark, nút O|HMC, compositor bật
-│       │   ├── xsettings.xml              # BytwX-Fluent-Dark · Fluent-dark · BytwX-Cursor-Dark · Inter 10
+│       │   ├── xsettings.xml              # BytwX-Fluent-Dark · Fluent-dark · Bibata-Modern-Ice · Inter 10
 │       │   ├── xfce4-keyboard-shortcuts.xml
 │       │   └── xfce4-notifyd.xml          # thông báo BytwX (tối, 6 giây, icon 48)
 │       ├── panel/launcher-3/              # 9 .desktop pin sẵn trên taskbar (browser, files, terminal, ...)
@@ -28,9 +28,7 @@ BytwX-Desktop/
 │   ├── bytwx-layout       # đổi taskbar (win11|docklike|traditional) + sáng/tối (dark|light) + status
 │   ├── bytwx-effects      # bật/tắt hiệu ứng picom (tự tắt compositor xfwm4 khi bật picom) + status
 │   ├── bytwx-desktop-fallback  # đặt nền theo tên monitor thật + giữ đúng 1 compositor
-│   └── convert-windows-cursor.py  # công cụ chuyển bộ con trỏ Windows (.zip) → XCursor (chạy tay khi cập nhật)
 ├── configs/picom.conf  # cấu hình picom tối giản cho máy ít RAM → /etc/xdg/bytwx/picom.conf
-├── cursors/            # BytwX-Cursor-Dark (mặc định) + BytwX-Cursor-Light — 81 file, 24/32/48/64px
 ├── lightdm/            # slick-greeter.conf (theme Fluent, logo + wallpaper + con trỏ BytwX)
 ├── themes/             # bản patch theme (chỉ khi đổi màu) — Fluent gốc build trên CI
 ├── icons/              # hicolor/*/apps/bytwx-logo.png, distributor-logo, start-here... → nút Whisker + logo BytwX
@@ -45,7 +43,6 @@ BytwX-Desktop/
 |---|---|---|
 | Theme GTK + xfwm4 | `vinceliuice/Fluent-gtk-theme` → `install.sh -n Fluent -c dark light -s standard` | `Fluent-Dark`, `Fluent-Light` + symlink `BytwX-Fluent-Dark`, `BytwX-Fluent-Light` |
 | Icon | `vinceliuice/Fluent-icon-theme` → `install.sh standard` (bỏ `Fluent-light` cho gọn) | `Fluent-dark` (mặc định), `Fluent` (bản sáng) |
-| Con trỏ | Chuyển từ bộ con trỏ Windows 11 của Bytw (`cursor-concept-3-free.zip`) bằng `scripts/convert-windows-cursor.py` | `BytwX-Cursor-Dark`, `BytwX-Cursor-Light` |
 | Font | Gói APT `fonts-inter`, `fonts-jetbrains-mono`, `fonts-noto-color-emoji` | Inter 10 / JetBrains Mono 10 |
 | GTK4 / libadwaita | `customize.sh` tạo symlink `~/.config/gtk-4.0/{assets,gtk.css,gtk-dark.css}` | trỏ tới `gtk-4.0/` của theme |
 
@@ -86,12 +83,11 @@ BytwX-Desktop/
 
 `Open Terminal Here` · `Quét virus (ClamAV)` · `Mở bằng VS Code` · `Nén ảnh sang WebP` / `Chuyển ảnh sang JPG` · `Xem dung lượng` · `Sao chép đường dẫn` · `Gửi qua Wi-Fi (LocalSend)` · `Nén .zip` / `Nén .7z` — mọi hành động gọi `bytwx-thunar-actions` (gói `bytwx-extras`); thiếu công cụ nền thì bắn thông báo hướng dẫn, không văng lỗi.
 
-## Con trỏ BytwX (chuyển từ bộ con trỏ Windows của Bytw)
+## Con trỏ chuột (`Bibata-Modern-Ice`)
 
-- Nguồn: `cursor-concept-3-free.zip` (bộ con trỏ Windows 11 của Bytw). 17 file nguồn được ánh xạ sang 81 tên XCursor chuẩn (`default/left_ptr/arrow`, `pointer/hand`, `text/ibeam`, `crosshair`, `help`, `not-allowed`, `pencil`, `person`, `pin`, `move/grab`, các cặp resize, `wait/watch` + 16 khung `progress`), kích thước 24/32/48/64, giữ nguyên hotspot + delay.
-- `cursor.theme`: `Inherits=Bibata-Modern-Ice,Adwaita`; biến thể tối (`BytwX-Cursor-Dark`) là mặc định.
-- Chuyển lại khi có bộ con trỏ mới: `python3 scripts/convert-windows-cursor.py <file.zip> cursors` (cần Pillow), rồi commit `cursors/`.
-
+- Từ bản 0.2, con trỏ mặc định là gói APT `bibata-cursor-theme` (GPL-3.0) — **không** đóng gói bộ Concept 3 của Jepri Creations vào repo/ISO vì giấy phép không cho phân phối lại.
+- `cursor.theme` và `index.theme` (`/usr/share/icons/default`, `/root/.icons/default`, `/etc/skel/.icons/default`, `~/.icons/default`) đều `Inherits=Bibata-Modern-Ice`; `customize.sh` bổ sung các alias thiếu (`copy`, `alias`, `cell`, `context-menu`, `vertical-text`, `zoom-in`, `zoom-out`, `dnd-copy`, `dnd-link`, `dnd-ask`) bằng symlink và ghi `XCURSOR_THEME=Bibata-Modern-Ice`, `XCURSOR_SIZE=24` vào `/etc/environment`.
+- `bytwx-layout light|dark` giữ nguyên con trỏ Bibata cho đồng nhất GTK, Qt, Flatpak, LightDM.
 ## Quy ước quan trọng
 
 `xfce-settings/` phản chiếu cấu trúc `~/.config` — file đặt ở `xfce-settings/xfce4/xfconf/...` sẽ tải đúng `~/.config/xfce4/xfconf/...` của:
@@ -107,7 +103,6 @@ Workflow tùy biến: chỉnh XFCE trong máy ảo → copy file từ `~/.config
 | `xfce-settings/` | `vendor/mint-themes` | Lấy cấu hình XFCE mặc định của Mint làm điểm khởi đầu, rồi chỉnh theo BytwX |
 | `lightdm/` | `vendor/mint-l-theme`, `vendor/slick-greeter` | Theme + cấu hình màn hình đăng nhập slick-greeter |
 | `themes/`, `icons/` | `vendor/mint-themes`, `vendor/mint-y-icons`, `vendor/mint-x-icons`, `vendor/mint-l-icons` | Chỉ chạm khi đổi màu/logo — theme gốc Fluent build trên CI |
-| `cursors/` | `vendor/mint-cursor-themes` | Đối chiếu cấu trúc XCursor |
 
 - `vendor/` chứa các bản clone `--depth 1` từ `github.com/linuxmint/*`, **bị gitignore** để giữ repo nhỏ (ràng buộc số 10 của `AGENTS.md`).
 - Cập nhật bản gốc: `git -C vendor/mint-themes pull` (tương tự với repo khác).
