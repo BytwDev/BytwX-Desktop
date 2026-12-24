@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=BytwX Security
+Name[vi]=Bảo mật BytwX
+Comment=Quét virus, tường lửa, AppArmor và chẩn đoán bảo mật
+Exec=bytwx-security
+Icon=security-high
+Terminal=false
+StartupNotify=true
+Categories=System;Security;

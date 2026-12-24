@@ -2,13 +2,16 @@
 <!-- BytwX 0.2 — phím tắt kiểu Windows 11 (KHÔNG gán riêng phím Super trống):
      Ứng dụng (commands/custom):
        Super + Space      mở menu BytwX (Whisker, canh giữa màn hình)
-       Super + E          mở Thunar
+       Super + E          mở Thunar (Trình quản lý tệp)
+       Super + I          mở Cài đặt BytwX (bytwx-center)
+       Super + D          hiện desktop / thu nhỏ mọi cửa sổ (show_desktop_key của xfwm4)
+       Super + L          khóa màn hình
        Super + Shift + S  chụp vùng màn hình (Flameshot)
        Super + Shift + O  OCR lấy chữ từ vùng màn hình (bytwx-ocr)
        Super + V          lịch sử clipboard (bytwx-clipboard)
        Alt + Space        tìm kiếm nhanh Spotlight (bytwx-spotlight)
        Super + /          thẻ tra cứu phím tắt (bytwx-shortcuts)
-       Super + L          khóa màn hình
+       Ctrl + Shift + Esc Trình quản lý tác vụ (Mission Center nếu có, không thì xfce4-taskmanager)
        Ctrl + Alt + T     mở terminal
      Cửa sổ (xfwm4/custom):
        Super + Mũi tên    chia đôi / nửa trên / nửa dưới cửa sổ (tile)
@@ -21,18 +24,21 @@
   <property name="commands" type="empty">
     <property name="custom" type="empty">
       <property name="&lt;Super&gt;space" type="string" value="xfce4-popup-whiskermenu --center"/>
-      <property name="&lt;Super&gt;e" type="string" value="exo-open --launch FileManager"/>
+      <property name="&lt;Super&gt;e" type="string" value="thunar"/>
+      <property name="&lt;Super&gt;i" type="string" value="bytwx-center"/>
       <property name="&lt;Super&gt;&lt;Shift&gt;s" type="string" value="flameshot gui"/>
       <property name="&lt;Super&gt;&lt;Shift&gt;o" type="string" value="bytwx-ocr"/>
       <property name="&lt;Super&gt;v" type="string" value="bytwx-clipboard"/>
       <property name="&lt;Alt&gt;space" type="string" value="bytwx-spotlight"/>
       <property name="&lt;Super&gt;slash" type="string" value="bytwx-shortcuts"/>
       <property name="&lt;Super&gt;l" type="string" value="xflock4"/>
-      <property name="&lt;Primary&gt;&lt;Alt&gt;t" type="string" value="exo-open --launch TerminalEmulator"/>
+      <property name="&lt;Primary&gt;&lt;Shift&gt;Escape" type="string" value="sh -c 'command -v missioncenter &gt;/dev/null 2&gt;&amp;1 &amp;&amp; exec missioncenter; exec xfce4-taskmanager'"/>
+      <property name="&lt;Primary&gt;&lt;Alt&gt;t" type="string" value="xfce4-terminal"/>
     </property>
   </property>
   <property name="xfwm4" type="empty">
     <property name="custom" type="empty">
+      <property name="&lt;Super&gt;d" type="string" value="show_desktop_key"/>
       <property name="&lt;Super&gt;Left" type="string" value="tile_left_key"/>
       <property name="&lt;Super&gt;Right" type="string" value="tile_right_key"/>
       <property name="&lt;Super&gt;Up" type="string" value="tile_up_key"/>

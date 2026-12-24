@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BytwX 0.2 — Thunar kiểu Windows 11 File Explorer:
+     - Ẩn thanh menu (Alt hiện tạm), thanh công cụ gọn có nút Tab mới;
+     - Breadcrumb (ThunarLocationButtons) + tab luôn hiện, cửa sổ mới mở dạng tab;
+     - Nhấp đúp để mở (misc-single-click=false), thư mục xếp trước;
+     - Ẩn tệp ẩn (Ctrl+H để hiện) — last-show-hidden=false.
+     Khóa last-* là mặc định cho cửa sổ MỚI (Thunar 4.20+); tên khóa lấy từ
+     thunar/thunar-preferences.c. Khóa lạ bị Thunar bỏ qua an toàn. -->
+<channel name="thunar" version="1.0">
+  <property name="last-view" type="string" value="ThunarDetailsView"/>
+  <property name="last-location-bar" type="string" value="ThunarLocationButtons"/>
+  <property name="last-menubar-visible" type="bool" value="false"/>
+  <property name="last-show-hidden" type="bool" value="false"/>
+  <property name="last-side-pane" type="string" value="THUNAR_SIDEPANE_TYPE_SHORTCUTS"/>
+  <property name="last-statusbar-visible" type="bool" value="true"/>
+  <property name="last-toolbar-items" type="string" value="menu:0,back:1,forward:1,open-parent:1,open-home:1,new-tab:1,new-window:0,toggle-split-view:0,undo:0,redo:0,zoom-out:0,zoom-in:0,zoom-reset:0,view-as-icons:0,view-as-detailed-list:0,view-as-compact-list:1,view-switcher:0,show-hidden:0,location-bar:0,reload:0,search:1"/>
+  <property name="misc-always-show-tabs" type="bool" value="true"/>
+  <property name="misc-open-new-window-as-tab" type="bool" value="true"/>
+  <property name="misc-single-click" type="bool" value="false"/>
+  <property name="misc-folders-first" type="bool" value="true"/>
+</channel>

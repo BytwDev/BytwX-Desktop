@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Thùng rác
+Name[en]=Trash
+Comment=Xem và dọn các tệp đã xóa
+Exec=thunar trash:///
+Icon=user-trash
+Terminal=false
+StartupNotify=false

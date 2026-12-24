@@ -1,4 +1,4 @@
 [Icon Theme]
 Name=BytwX-Cursor-Dark
 Comment=Chuyển từ bộ con trỏ Windows của Bytw (dark) sang XCursor
-Inherits=Adwaita
+Inherits=Bibata-Modern-Ice,Adwaita

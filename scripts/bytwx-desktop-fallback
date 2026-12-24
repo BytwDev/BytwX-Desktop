@@ -32,14 +32,18 @@ set_prop() {
 }
 
 # 1) Tên monitor: từ xrandr --listmonitors (dòng: "0: +*Virtual-1 1280/338x800/211+0+0  Virtual-1")
-#    và từ các monitor đã có trong xfconf (monitor0, monitorVirtual-1, ...).
-MONITORS=""
+#    => tên thư mục trong xfconf PHẢI có tiền tố "monitor" (monitorVirtual-1, monitorHDMI-1...).
+#    Các monitor đã có trong xfconf vốn đã ở dạng "monitorX" nên giữ nguyên.
+#    Lỗi cũ: lấy tên trần "Virtual-1" làm key /backdrop/screen0/Virtual-1/... nên xfdesktop
+#    không nhận ra, nền vẫn về màu mặc định.
+RAW=""
 if command -v xrandr >/dev/null 2>&1; then
-  MONITORS="$(xrandr --listmonitors 2>/dev/null \
+  RAW="$(xrandr --listmonitors 2>/dev/null \
     | awk 'NR>1 {print $NF}' | sed 's/[*+]//g' | grep -E '^[A-Za-z0-9._-]+$' || true)"
 fi
+MONITORS="$(printf '%s\n' "$RAW" | sed '/^$/d; s/^/monitor/' || true)"
 EXISTING="$(xfconf-query -c "$CHANNEL" -l 2>/dev/null \
-  | sed -n 's#^/backdrop/screen0/\(monitor[^/]*\)/.*#\1#p' | sort -u || true)"
+  | sed -n 's#^/backdrop/screen0/\(monitor[^/]*\)/.*#\1#p' | sed -n 's/^\([^/]*\)$/\1/p' | sort -u || true)"
 ALL="$(printf '%s\n%s\n' "$EXISTING" "$MONITORS" | sed '/^$/d' | sort -u)"
 # Luôn có monitor0 làm phương án cuối
 printf '%s\n' "$ALL" | grep -qx 'monitor0' || ALL="${ALL}"$'\n'"monitor0"
@@ -47,6 +51,7 @@ printf '%s\n' "$ALL" | grep -qx 'monitor0' || ALL="${ALL}"$'\n'"monitor0"
 # 2) Đặt wallpaper cho từng monitor (kiểu mới XFCE 4.16+)
 while IFS= read -r m; do
   [ -n "$m" ] || continue
+  case "$m" in monitor*) ;; *) m="monitor$m" ;; esac
   base="/backdrop/screen0/$m"
   set_prop "$base/workspace0/last-image"        string "$WALL"
   set_prop "$base/workspace0/last-single-image" string "$WALL"
@@ -71,7 +76,7 @@ fi
 #    Lỗi bất kỳ đều bỏ qua — không được chặn phiên đăng nhập.
 PICOM_AUTOSTART="${XDG_CONFIG_HOME:-$HOME/.config}/autostart/bytwx-picom.desktop"
 PRESET_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/bytwx/effects.preset"
-PRESET="smooth"
+PRESET="light"
 [ -f "$PRESET_FILE" ] && PRESET="$(head -n1 "$PRESET_FILE" | tr -d '[:space:]')"
 if xfconf-query -c xfwm4 -p /general/use_compositing >/dev/null 2>&1 \
    || xfconf-query -c xfwm4 -p /general/use_compositing -n -t bool -s true >/dev/null 2>&1; then

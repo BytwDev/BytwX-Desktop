@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- BytwX 0.2 — Custom Actions chuột phải của Thunar (cài vào ~/.config/Thunar/uca.xml
+<!-- BytwX — Custom Actions chuột phải của Thunar (cài vào ~/.config/Thunar/uca.xml
      qua build.sh — chép vào /etc/skel/.config và mọi home có sẵn).
-     Mọi hành động gọi script của gói bytwx-extras: /usr/bin/bytwx-thunar-actions <lệnh> ...
-     Thiếu công cụ nền (clamscan, code, zip...) script sẽ bắn thông báo hướng dẫn, không văng lỗi. -->
+     Mỗi hành động gọi script của gói bytwx-extras: /usr/bin/bytwx-thunar-actions <lệnh> ...
+     Thiếu công cụ nền (clamscan, code, zip...) script sẽ báo thông báo hướng dẫn, không văng lỗi. -->
 <actions>
   <action>
     <icon>utilities-terminal</icon>
-    <name>Open Terminal Here</name>
+    <name>Mở terminal tại đây</name>
     <submenu></submenu>
     <unique-id>1700000001.bytwx-open-terminal</unique-id>
     <command>bytwx-thunar-actions open-terminal %F</command>
@@ -42,7 +42,7 @@
     <submenu></submenu>
     <unique-id>1700000003.bytwx-vscode</unique-id>
     <command>bytwx-thunar-actions open-code %F</command>
-    <description>Mở thư mục/tệp bằng Visual Studio Code</description>
+    <description>Mở thư mục/tệp bằng Visual Studio Code (nếu đã cài)</description>
     <range>*</range>
     <patterns>*</patterns>
     <directories/>
@@ -55,7 +55,7 @@
     <submenu></submenu>
     <unique-id>1700000004.bytwx-webp</unique-id>
     <command>bytwx-thunar-actions img-convert webp %F</command>
-    <description>Chuyển ảnh sang WebP, nén nhẹ dung lượng (không đụng file gốc)</description>
+    <description>Chuyển ảnh sang WebP, nén nhỏ dung lượng (không động file gốc)</description>
     <range>*</range>
     <patterns>*.png;*.jpg;*.jpeg;*.bmp;*.webp</patterns>
     <image-files/>
@@ -66,7 +66,7 @@
     <submenu></submenu>
     <unique-id>1700000005.bytwx-jpg</unique-id>
     <command>bytwx-thunar-actions img-convert jpg %F</command>
-    <description>Chuyển ảnh sang JPG chất lượng 85 (không đụng file gốc)</description>
+    <description>Chuyển ảnh sang JPG chất lượng 85 (không động file gốc)</description>
     <range>*</range>
     <patterns>*.png;*.webp;*.bmp;*.jpeg</patterns>
     <image-files/>

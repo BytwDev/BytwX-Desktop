@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Cài đặt lên máy
+Name[en]=Install BytwX
+Comment=Cài BytwX lên ổ đĩa (chỉ có trên Live USB)
+Exec=sudo /usr/bin/live-installer
+Icon=live-installer
+Terminal=false
+StartupNotify=true

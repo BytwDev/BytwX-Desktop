@@ -1,9 +1,0 @@
-﻿[Desktop Entry]
-Version=1.0
-Type=Application
-Name=BytwX Clean
-Name[vi]=BytwX Clean
-Exec=bytwx-clean
-Icon=bytwx-logo
-StartupNotify=true
-Terminal=false

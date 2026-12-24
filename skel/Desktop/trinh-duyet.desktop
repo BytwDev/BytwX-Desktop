@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Trình duyệt
+Name[en]=Web Browser
+Comment=Mở trình duyệt web mặc định
+Exec=exo-open --launch WebBrowser
+Icon=firefox
+Terminal=false
+StartupNotify=true

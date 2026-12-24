@@ -36,12 +36,18 @@ XCURSOR_IMAGE_VERSION = 1
 NOMINAL_SIZES = (24, 32, 48, 64)
 
 # Tên nguồn (trong zip, không đuôi) -> danh sách tên chuẩn X11 cần có
+# Mọi tên chuẩn Freedesktop mà GTK/Qt/Electron/Firefox/Chromium có thể hỏi tới.
+# Thiếu một cái là app đó tự vẽ con trỏ mặc định của nó (lệch kiểu Windows) —
+# vì vậy các bí danh copy/alias/cell/context-menu/zoom-in/zoom-out/vertical-text/
+# dnd-copy/dnd-link/dnd-ask/grab/grabbing/not-allowed/col-resize/row-resize/nwse-resize/
+# nesw-resize đều phải có file thật trong cursors/.
 CURSOR_MAP = {
-    "arrow": ["default", "left_ptr", "arrow", "top_left_arrow", "left-arrow"],
-    "hand": ["pointer", "hand1", "hand2", "pointing_hand"],
-    "ibeam": ["text", "xterm", "ibeam"],
+    "arrow": ["default", "left_ptr", "arrow", "top_left_arrow", "left-arrow",
+              "copy", "cell", "context-menu", "zoom-in", "zoom-out", "alias", "dnd-copy"],
+    "hand": ["pointer", "hand1", "hand2", "pointing_hand", "dnd-link"],
+    "ibeam": ["text", "xterm", "ibeam", "vertical-text"],
     "crosshair": ["crosshair", "cross", "tcross"],
-    "help": ["help", "question_arrow", "left_ptr_help", "whats_this"],
+    "help": ["help", "question_arrow", "left_ptr_help", "whats_this", "dnd-ask"],
     "no": ["not-allowed", "forbidden", "crossed_circle", "no-drop", "dnd_no_drop"],
     "nwpen": ["pencil", "draft", "draft_large", "draft_small"],
     "person": ["person"],
@@ -58,6 +64,11 @@ CURSOR_MAP = {
     "wait": ["wait", "watch"],
     "appstarting": ["left_ptr_watch", "progress", "appstarting"],
 }
+
+# Kế thừa GIỐNG NHAU ở cả cursor.theme và index.theme (X11 đọc cursor.theme,
+# GTK/portal đọc index.theme — lệch nhau từng gây quay về con trỏ mặc định).
+# Bibata chỉ là dự phòng khi thiếu tên lạ; Adwaita luôn có trên Ubuntu/Mint.
+CURSOR_INHERITS = "Bibata-Modern-Ice,Adwaita"
 
 
 def parse_cur(blob: bytes):
@@ -304,10 +315,10 @@ def convert_theme(zip_path: str, variant: str, name: str, out_root: str):
                   f"{len(blob) / 1024:.1f} KiB (hotspot {frames[0][1]}, {len(frames)} khung)")
 
     with open(os.path.join(theme_dir, "cursor.theme"), "w", encoding="utf-8") as fh:
-        fh.write(f"[Icon Theme]\nName={name}\nInherits=Bibata-Modern-Ice,Adwaita\n")
+        fh.write(f"[Icon Theme]\nName={name}\nInherits={CURSOR_INHERITS}\n")
     with open(os.path.join(theme_dir, "index.theme"), "w", encoding="utf-8") as fh:
         fh.write(f"[Icon Theme]\nName={name}\nComment=Chuyển từ bộ con trỏ Windows của Bytw "
-                 f"({variant}) sang XCursor\nInherits=Adwaita\n")
+                 f"({variant}) sang XCursor\nInherits={CURSOR_INHERITS}\n")
     print(f"Đã tạo {theme_dir}: {len(os.listdir(cursors_dir))} file con trỏ")
 
 

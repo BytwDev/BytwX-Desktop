@@ -1,9 +1,0 @@
-﻿[Desktop Entry]
-Version=1.0
-Type=Application
-Name=Web Browser
-Name[vi]=Trình duyệt
-Exec=exo-open --launch WebBrowser
-Icon=firefox
-StartupNotify=true
-Terminal=false

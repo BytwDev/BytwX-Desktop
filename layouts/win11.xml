@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- BytwX 0.2 — Bố cục "win11": MỘT taskbar duy nhất ở đáy màn hình (cao 44 px), kiểu Windows 11.
-     [ Nút BytwX (Whisker) ]  [ giãn ]  [ app ghim ] [ tasklist chỉ icon ]  [ giãn ]  [ systray ] [ đồng hồ 2 dòng ]
-     - Nền taskbar: màu than đặc (#16171b, hơi trong suốt 96% — đẹp nhất khi bật picom).
-     - Nút Start là logo BytwX (icon bytwx-logo trong hicolor); bấm vào mở Whisker dạng lưới icon lớn.
-     - Phím tắt: Super+Space mở menu (căn giữa), Super+E mở file, Super+Shift+S chụp màn hình, Super+L khóa.
-     - Tasklist chỉ hiện icon (show-labels=false), gộp cửa sổ cùng app (grouping=true), mọi workspace.
-     - Đồng hồ 2 dòng: giờ Hà Nội (UTC+7) ở trên, ngày/tháng/năm ở dưới.
-     - Các file .desktop của app ghim nằm trong ~/.config/xfce4/panel/launcher-3/ (xfce-settings chép sẵn).
-     - Đây cũng là mẫu để /usr/local/bin/bytwx-layout chuyển qua lại win11 <-> traditional lúc đang chạy. -->
+<!-- BytwX 0.2 — Bố cục "win11": Start + icon ở giữa, systray + đồng hồ + Show desktop bên phải (kiểu Windows 11).
+     Nền taskbar #16171b (rgba 0.086/0.090/0.106, độ mờ 94%), cao 44 px.
+     [ giãn ] [ Start (Whisker, logo trắng) ] [ app ghim ] [ tasklist chỉ icon ] [ giãn ] [ systray ] [ đồng hồ 2 dòng ] [ Show desktop ]
+     — App ghim dùng ĐÚNG tên .desktop thật (firefox.desktop, thunar.desktop, xfce4-terminal.desktop,
+       xed.desktop, bytwx-center.desktop, bytwx-update.desktop, bytwx-security.desktop,
+       xfce4-settings-manager.desktop); bản copy nằm trong ~/.config/xfce4/panel/launcher-3/
+       (xfce-settings chép sẵn). Tên giả kiểu cũ (browser.desktop, filemanager.desktop...)
+       đã bỏ — panel không tìm thấy nên hiện ô trống.
+     — Đồng hồ 2 dòng: giờ Hà Nội (UTC+7) trên, ngày/tháng/năm dưới.
+     — Đây cũng là mẫu để /usr/local/bin/bytwx-layout chuyển qua lại win11 <-> traditional. -->
 <channel name="xfce4-panel" version="1.0">
   <property name="configver" type="int" value="2"/>
   <property name="panels" type="empty">
@@ -25,7 +26,7 @@
         <value type="double" value="0.086"/>
         <value type="double" value="0.090"/>
         <value type="double" value="0.106"/>
-        <value type="double" value="0.960"/>
+        <value type="double" value="0.940"/>
       </property>
       <property name="plugin-ids" type="array">
         <value type="int" value="1"/>
@@ -35,6 +36,7 @@
         <value type="int" value="5"/>
         <value type="int" value="6"/>
         <value type="int" value="7"/>
+        <value type="int" value="8"/>
       </property>
     </property>
   </property>
@@ -53,8 +55,8 @@
       <property name="view-mode" type="int" value="1"/>
       <property name="default-category" type="int" value="1"/>
       <property name="category-show-name" type="bool" value="true"/>
-      <property name="menu-width" type="int" value="560"/>
-      <property name="menu-height" type="int" value="600"/>
+      <property name="menu-width" type="int" value="600"/>
+      <property name="menu-height" type="int" value="640"/>
       <property name="menu-opacity" type="int" value="97"/>
       <property name="favorites" type="array">
         <value type="string" value="firefox.desktop"/>
@@ -62,12 +64,11 @@
         <value type="string" value="xfce4-terminal.desktop"/>
         <value type="string" value="xed.desktop"/>
         <value type="string" value="bytwx-center.desktop"/>
-        <value type="string" value="bytwx-update.desktop"/>
         <value type="string" value="bytwx-security.desktop"/>
-        <value type="string" value="bytwx-clean.desktop"/>
-        <value type="string" value="bytwx-info.desktop"/>
         <value type="string" value="mintwelcome.desktop"/>
         <value type="string" value="xfce4-settings-manager.desktop"/>
+        <value type="string" value="bytwx-wifi-qr.desktop"/>
+        <value type="string" value="bytwx-shortcuts.desktop"/>
       </property>
     </property>
     <property name="plugin-2" type="string" value="separator">
@@ -76,14 +77,14 @@
     </property>
     <property name="plugin-3" type="string" value="launcher">
       <property name="items" type="array">
-        <value type="string" value="browser.desktop"/>
-        <value type="string" value="filemanager.desktop"/>
-        <value type="string" value="terminal.desktop"/>
-        <value type="string" value="editor.desktop"/>
-        <value type="string" value="media.desktop"/>
+        <value type="string" value="firefox.desktop"/>
+        <value type="string" value="thunar.desktop"/>
+        <value type="string" value="xfce4-terminal.desktop"/>
+        <value type="string" value="xed.desktop"/>
         <value type="string" value="bytwx-center.desktop"/>
+        <value type="string" value="bytwx-update.desktop"/>
         <value type="string" value="bytwx-security.desktop"/>
-        <value type="string" value="settings.desktop"/>
+        <value type="string" value="xfce4-settings-manager.desktop"/>
       </property>
     </property>
     <property name="plugin-4" type="string" value="tasklist">
@@ -112,5 +113,6 @@
       <property name="timezone" type="string" value="Asia/Ho_Chi_Minh"/>
       <property name="tooltip-format" type="string" value="%A, %d/%m/%Y — %H:%M:%S (giờ Hà Nội)"/>
     </property>
+    <property name="plugin-8" type="string" value="showdesktop"/>
   </property>
 </channel>

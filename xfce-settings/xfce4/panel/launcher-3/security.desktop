@@ -1,9 +1,0 @@
-﻿[Desktop Entry]
-Version=1.0
-Type=Application
-Name=BytwX Security
-Name[vi]=BytwX Security
-Exec=bytwx-security
-Icon=bytwx-logo
-StartupNotify=true
-Terminal=false

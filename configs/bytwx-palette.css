@@ -1,0 +1,212 @@
+/* BytwX — bảng màu Fluent Dark (kiểu Windows 11), nối vào cuối gtk.css của Fluent-Dark
+   (customize.sh append vào /usr/share/themes/Fluent-Dark/gtk-3.0/gtk.css).
+   Quy ước:
+     nền cửa sổ #202020 · sidebar #1c1c1c · thẻ #2b2b2b (hover #323232)
+     viền rgba(255,255,255,0.065) · nhấn #60cdff (chữ trên nhấn #062433) · tốt #6ccb5f
+     bo góc: cửa sổ 12 (xfwm4) · thẻ 9 · nút/ô nhập 6
+   Dùng cả tên chuẩn Adwaita (theme_*, window_*, view_*, card_*) lẫn tên bytwx_* để mọi
+   bản Fluent-gtk-theme đều nhận. */
+@define-color bytwx_window #202020;
+@define-color bytwx_sidebar #1c1c1c;
+@define-color bytwx_card #2b2b2b;
+@define-color bytwx_card_hover #323232;
+@define-color bytwx_border rgba(255, 255, 255, 0.065);
+@define-color bytwx_accent #60cdff;
+@define-color bytwx_accent_fg #062433;
+@define-color bytwx_good #6ccb5f;
+@define-color bytwx_warn #f0c36b;
+@define-color bytwx_danger #ff7b72;
+@define-color bytwx_text #f3f3f3;
+@define-color bytwx_text_dim #a6a6a6;
+@define-color theme_bg_color #202020;
+@define-color theme_fg_color #f3f3f3;
+@define-color theme_base_color #2b2b2b;
+@define-color theme_text_color #f3f3f3;
+@define-color theme_selected_bg_color #60cdff;
+@define-color theme_selected_fg_color #062433;
+@define-color theme_unfocused_bg_color #1f1f1f;
+@define-color theme_unfocused_fg_color #9a9a9a;
+@define-color insensitive_bg_color #262626;
+@define-color insensitive_fg_color #7a7a7a;
+@define-color window_bg_color #202020;
+@define-color window_fg_color #f3f3f3;
+@define-color view_bg_color #252525;
+@define-color view_fg_color #f3f3f3;
+@define-color headerbar_bg_color #1c1c1c;
+@define-color headerbar_fg_color #f3f3f3;
+@define-color sidebar_bg_color #1c1c1c;
+@define-color sidebar_fg_color #f3f3f3;
+@define-color card_bg_color #2b2b2b;
+@define-color card_fg_color #f3f3f3;
+@define-color popover_bg_color #2b2b2b;
+@define-color popover_fg_color #f3f3f3;
+@define-color dialog_bg_color #202020;
+@define-color dialog_fg_color #f3f3f3;
+@define-color accent_bg_color #60cdff;
+@define-color accent_fg_color #062433;
+@define-color accent_color #60cdff;
+@define-color borders rgba(255, 255, 255, 0.065);
+@define-color success_color #6ccb5f;
+@define-color warning_color #f0c36b;
+@define-color error_color #ff7b72;
+
+window.background, window.background.csd, dialog, .background {
+  background-color: #202020;
+  color: #f3f3f3;
+}
+headerbar, .titlebar:not(headerbar) {
+  background-image: none;
+  background-color: #1c1c1c;
+  color: #f3f3f3;
+  border-color: rgba(255, 255, 255, 0.065);
+  box-shadow: none;
+}
+.sidebar, placessidebar, stacksidebar, .navigation-sidebar {
+  background-color: #1c1c1c;
+  border-color: rgba(255, 255, 255, 0.065);
+}
+.sidebar row:selected, placessidebar row:selected, .navigation-sidebar row:selected,
+stacksidebar row:selected {
+  background-color: rgba(96, 205, 255, 0.14);
+  color: #f3f3f3;
+  box-shadow: inset 3px 0 0 #60cdff;
+}
+.view, treeview.view, iconview, textview text {
+  background-color: #252525;
+  color: #f3f3f3;
+}
+treeview.view:selected, iconview:selected, .view:selected {
+  background-color: #60cdff;
+  color: #062433;
+}
+button {
+  border-radius: 6px;
+  transition: all 120ms ease-out;
+}
+button:not(.flat):not(.suggested-action):not(.destructive-action):not(.titlebutton) {
+  background-image: none;
+  background-color: #2b2b2b;
+  color: #f3f3f3;
+  border: 1px solid rgba(255, 255, 255, 0.065);
+  box-shadow: none;
+  text-shadow: none;
+}
+button:not(.flat):not(.suggested-action):not(.destructive-action):not(.titlebutton):hover {
+  background-color: #323232;
+  border-color: rgba(255, 255, 255, 0.10);
+}
+button:not(.flat):not(.suggested-action):not(.destructive-action):not(.titlebutton):active,
+button:not(.flat):not(.suggested-action):not(.destructive-action):not(.titlebutton):checked {
+  background-color: #2a2a2a;
+  border-color: rgba(96, 205, 255, 0.45);
+}
+button:disabled, button:disabled label {
+  color: #7a7a7a;
+  background-color: #262626;
+}
+button.suggested-action, button.suggested-action:hover, button.suggested-action:active {
+  background-image: none;
+  background-color: #60cdff;
+  color: #062433;
+  border-color: #60cdff;
+  text-shadow: none;
+  box-shadow: none;
+}
+button.suggested-action:hover { background-color: #7ad6ff; }
+button.suggested-action label { color: #062433; }
+button.destructive-action, button.destructive-action:hover {
+  background-image: none;
+  background-color: #c42b1c;
+  color: #ffffff;
+  border-color: #c42b1c;
+}
+entry, spinbutton, combobox button, searchbar entry, .entry {
+  background-image: none;
+  background-color: #2b2b2b;
+  color: #f3f3f3;
+  border: 1px solid rgba(255, 255, 255, 0.065);
+  border-radius: 6px;
+  box-shadow: none;
+}
+entry:focus, spinbutton:focus, .entry:focus {
+  border-color: #60cdff;
+  box-shadow: 0 0 0 1px rgba(96, 205, 255, 0.35);
+}
+entry:disabled { color: #7a7a7a; background-color: #262626; }
+switch {
+  border-radius: 999px;
+  background-image: none;
+  background-color: #2b2b2b;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+switch:checked {
+  background-color: #60cdff;
+  border-color: #60cdff;
+  color: #062433;
+}
+switch:checked slider { background-color: #062433; }
+switch slider { border-radius: 999px; background-image: none; }
+checkbutton check, radiobutton radio { border-radius: 4px; }
+checkbutton check:checked, radiobutton radio:checked {
+  background-color: #60cdff;
+  border-color: #60cdff;
+  color: #062433;
+}
+notebook > header { background-color: #1c1c1c; border-color: rgba(255, 255, 255, 0.065); }
+notebook > header tab { border-radius: 6px; }
+notebook > header tab:checked {
+  color: #60cdff;
+  box-shadow: inset 0 -2px 0 #60cdff;
+}
+popover, popover.background, menu, .menu, .context-menu {
+  background-color: #2b2b2b;
+  color: #f3f3f3;
+  border: 1px solid rgba(255, 255, 255, 0.065);
+}
+popover modelbutton:hover, menu menuitem:hover, .menu menuitem:hover {
+  background-color: #323232;
+}
+modelbutton:disabled, menuitem:disabled { color: #7a7a7a; }
+tooltip, tooltip.background {
+  background-color: #2b2b2b;
+  color: #f3f3f3;
+  border: 1px solid rgba(255, 255, 255, 0.065);
+  border-radius: 6px;
+}
+scrollbar slider { background-color: rgba(255, 255, 255, 0.22); border-radius: 999px; }
+scrollbar slider:hover { background-color: rgba(255, 255, 255, 0.35); }
+progressbar progress, levelbar block.filled { background-color: #60cdff; }
+separator, .separator { background-color: rgba(255, 255, 255, 0.065); }
+list, list row { background-color: transparent; }
+list row:selected { background-color: rgba(96, 205, 255, 0.14); }
+frame > border, .frame { border-color: rgba(255, 255, 255, 0.065); border-radius: 9px; }
+
+/* Thẻ BytwX Settings (bytwx-center) — bo 9 px, nền #2b2b2b, hover #323232 */
+.bytwx-window, .bytwx-window.background { background-color: #202020; }
+.bytwx-sidebar { background-color: #1c1c1c; border-right: 1px solid rgba(255, 255, 255, 0.065); }
+.bytwx-sidebar row { border-radius: 6px; margin: 1px 8px; padding: 7px 10px; }
+.bytwx-sidebar row:selected {
+  background-color: rgba(96, 205, 255, 0.14);
+  box-shadow: inset 3px 0 0 #60cdff;
+}
+.bx-card {
+  background-color: #2b2b2b;
+  border: 1px solid rgba(255, 255, 255, 0.065);
+  border-radius: 9px;
+}
+.bx-card:hover { background-color: #323232; }
+.bx-page-title { font-size: 20px; font-weight: 700; color: #f3f3f3; }
+.bx-page-sub { color: #a6a6a6; }
+.bx-title { font-weight: 600; color: #f3f3f3; }
+.bx-desc { color: #a6a6a6; font-size: 9pt; }
+.bx-badge-ok { color: #6ccb5f; font-weight: 600; }
+.bx-badge-warn { color: #f0c36b; font-weight: 600; }
+.bx-badge-bad { color: #ff7b72; font-weight: 600; }
+.bx-badge-dim { color: #8a8a8a; }
+.bx-log { font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 9pt; }
+.bx-search { border-radius: 6px; }
+
+/* Thanh chỉ báo cửa sổ đang mở trên taskbar kiểu Win 11 (màu accent) */
+.xfce4-panel button:checked, .tasklist button:checked {
+  box-shadow: inset 0 -2px 0 #60cdff;
+}

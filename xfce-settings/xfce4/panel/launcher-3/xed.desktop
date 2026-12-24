@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Text Editor
+Name[vi]=Soạn thảo văn bản
+GenericName=Text Editor
+GenericName[vi]=Soạn thảo văn bản
+Comment=Soạn thảo tệp văn bản
+Exec=xed %F
+Icon=accessories-text-editor
+Terminal=false
+StartupNotify=true
+Categories=Utility;TextEditor;GTK;

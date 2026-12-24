@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- BytwX 0.2 — Bố cục "win11-docklike": giống win11.xml nhưng vùng giữa dùng plugin
-     xfce4-docklike-plugin (app ghim + app đang chạy gộp chung một hàng icon, có chấm chỉ báo,
-     gần với taskbar Windows 11 nhất). Chỉ dùng khi hệ thống THỰC SỰ có gói xfce4-docklike-plugin
-     (customize.sh kiểm tra /usr/lib/*/xfce4/panel/plugins/docklike.desktop rồi mới chép file này
-     đè lên xfce4-panel.xml). Danh sách app ghim nằm ở ~/.config/xfce4/panel/docklike-3.rc.
-     Plugin-ids: 1 Whisker | 2 giãn | 3 docklike | 4 giãn | 5 systray | 6 đồng hồ 2 dòng. -->
+<!-- BytwX 0.2 — Bố cục "win11-docklike": giống win11 nhưng vùng giữa dùng xfce4-docklike-plugin (app ghim + app đang chạy gộp chung một hàng icon). Chỉ dùng khi có gói xfce4-docklike-plugin; danh sách ghim ở ~/.config/xfce4/panel/docklike-3.rc (plugin-3).
+     Nền taskbar #16171b (rgba 0.086/0.090/0.106, độ mờ 94%), cao 44 px.
+     [ giãn ] [ Start (Whisker, logo trắng) ] [ app ghim ] [ docklike ] [ giãn ] [ systray ] [ đồng hồ 2 dòng ] [ Show desktop ]
+     — App ghim dùng ĐÚNG tên .desktop thật (firefox.desktop, thunar.desktop, xfce4-terminal.desktop,
+       xed.desktop, bytwx-center.desktop, bytwx-update.desktop, bytwx-security.desktop,
+       xfce4-settings-manager.desktop); bản copy nằm trong ~/.config/xfce4/panel/launcher-3/
+       (xfce-settings chép sẵn). Tên giả kiểu cũ (browser.desktop, filemanager.desktop...)
+       đã bỏ — panel không tìm thấy nên hiện ô trống.
+     — Đồng hồ 2 dòng: giờ Hà Nội (UTC+7) trên, ngày/tháng/năm dưới.
+     — Đây cũng là mẫu để /usr/local/bin/bytwx-layout chuyển qua lại win11 <-> traditional. -->
 <channel name="xfce4-panel" version="1.0">
   <property name="configver" type="int" value="2"/>
   <property name="panels" type="empty">
@@ -22,7 +26,7 @@
         <value type="double" value="0.086"/>
         <value type="double" value="0.090"/>
         <value type="double" value="0.106"/>
-        <value type="double" value="0.960"/>
+        <value type="double" value="0.940"/>
       </property>
       <property name="plugin-ids" type="array">
         <value type="int" value="1"/>
@@ -31,6 +35,8 @@
         <value type="int" value="4"/>
         <value type="int" value="5"/>
         <value type="int" value="6"/>
+        <value type="int" value="7"/>
+        <value type="int" value="8"/>
       </property>
     </property>
   </property>
@@ -49,8 +55,8 @@
       <property name="view-mode" type="int" value="1"/>
       <property name="default-category" type="int" value="1"/>
       <property name="category-show-name" type="bool" value="true"/>
-      <property name="menu-width" type="int" value="560"/>
-      <property name="menu-height" type="int" value="600"/>
+      <property name="menu-width" type="int" value="600"/>
+      <property name="menu-height" type="int" value="640"/>
       <property name="menu-opacity" type="int" value="97"/>
       <property name="favorites" type="array">
         <value type="string" value="firefox.desktop"/>
@@ -58,12 +64,11 @@
         <value type="string" value="xfce4-terminal.desktop"/>
         <value type="string" value="xed.desktop"/>
         <value type="string" value="bytwx-center.desktop"/>
-        <value type="string" value="bytwx-update.desktop"/>
         <value type="string" value="bytwx-security.desktop"/>
-        <value type="string" value="bytwx-clean.desktop"/>
-        <value type="string" value="bytwx-info.desktop"/>
         <value type="string" value="mintwelcome.desktop"/>
         <value type="string" value="xfce4-settings-manager.desktop"/>
+        <value type="string" value="bytwx-wifi-qr.desktop"/>
+        <value type="string" value="bytwx-shortcuts.desktop"/>
       </property>
     </property>
     <property name="plugin-2" type="string" value="separator">
@@ -75,10 +80,10 @@
       <property name="expand" type="bool" value="true"/>
       <property name="style" type="uint" value="0"/>
     </property>
-    <property name="plugin-5" type="string" value="systray">
+    <property name="plugin-6" type="string" value="systray">
       <property name="names-visible" type="array"/>
     </property>
-    <property name="plugin-6" type="string" value="clock">
+    <property name="plugin-7" type="string" value="clock">
       <property name="mode" type="uint" value="2"/>
       <property name="digital-layout" type="uint" value="1"/>
       <property name="digital-time-format" type="string" value="%H:%M"/>
@@ -89,5 +94,6 @@
       <property name="timezone" type="string" value="Asia/Ho_Chi_Minh"/>
       <property name="tooltip-format" type="string" value="%A, %d/%m/%Y — %H:%M:%S (giờ Hà Nội)"/>
     </property>
+    <property name="plugin-8" type="string" value="showdesktop"/>
   </property>
 </channel>

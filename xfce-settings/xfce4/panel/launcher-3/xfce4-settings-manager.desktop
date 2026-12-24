@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Settings Manager
+Name[vi]=Cài đặt hệ thống
+Comment=Điều chỉnh màn hình, bàn phím, chuột, âm thanh, mạng và các thiết lập XFCE
+Exec=xfce4-settings-manager
+Icon=preferences-system
+Terminal=false
+StartupNotify=true
+Categories=Settings;System;X-XFCE-SettingsDialog;

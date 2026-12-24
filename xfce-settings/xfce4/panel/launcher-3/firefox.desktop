@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Firefox
+Name[vi]=Trình duyệt Firefox
+GenericName=Web Browser
+GenericName[vi]=Trình duyệt web
+Comment=Trình duyệt web Firefox
+Exec=firefox %u
+Icon=firefox
+Terminal=false
+StartupNotify=true
+Categories=Network;WebBrowser;

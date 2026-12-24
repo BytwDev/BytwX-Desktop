@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Máy tính này
+Name[en]=This PC
+Comment=Ổ đĩa, phân vùng và thư mục gốc của máy
+Exec=thunar /
+Icon=computer
+Terminal=false
+StartupNotify=false
