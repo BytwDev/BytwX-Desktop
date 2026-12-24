@@ -16,9 +16,9 @@
       <property name="leave-opacity" type="uint" value="100"/>
       <property name="background-style" type="uint" value="1"/>
       <property name="background-rgba" type="array">
-        <value type="double" value="0.086"/>
-        <value type="double" value="0.090"/>
-        <value type="double" value="0.106"/>
+        <value type="double" value="0.953"/>
+        <value type="double" value="0.953"/>
+        <value type="double" value="0.953"/>
         <value type="double" value="0.940"/>
       </property>
       <property name="plugin-ids" type="array">
@@ -34,7 +34,7 @@
   </property>
   <property name="plugins" type="empty">
     <property name="plugin-1" type="string" value="whiskermenu">
-      <property name="button-icon" type="string" value="bytwx-logo-white"/>
+      <property name="button-icon" type="string" value="bytwx-logo"/>
       <property name="button-title" type="string" value="BytwX"/>
       <property name="show-button-title" type="bool" value="true"/>
       <property name="show-button-icon" type="bool" value="true"/>

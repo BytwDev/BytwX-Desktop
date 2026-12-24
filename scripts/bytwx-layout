@@ -6,7 +6,7 @@
 #   bytwx-layout win11        # taskbar đáy 44px kiểu Windows 11 (mặc định)
 #   bytwx-layout docklike     # như win11 nhưng dùng xfce4-docklike-plugin (nếu đã cài)
 #   bytwx-layout traditional  # panel trên cùng kiểu Linux Mint XFCE
-#   bytwx-layout dark|light   # đổi GTK theme + icon + xfwm4 (light cần theme Fluent-Light/Fluent)
+#   bytwx-layout dark|light   # đổi GTK theme + icon (Win11/Fluent) + xfwm4 + color-scheme + LightDM
 #   bytwx-layout status       # xem đang dùng gì
 #
 # Nguyên tắc an toàn: trước khi ghi đè ~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml
@@ -63,6 +63,33 @@ apply_panel() {
 }
 
 has_dir() { [ -d "/usr/share/themes/$1" ] || [ -d "$HOME/.themes/$1" ]; }
+
+# Chọn bộ icon đầu tiên có thật trong /usr/share/icons (Win11 trước, Fluent làm dự phòng)
+pick_icon_theme() {
+  local name
+  for name in "$@"; do
+    [ -d "/usr/share/icons/$name" ] && { printf '%s\n' "$name"; return 0; }
+  done
+  return 1
+}
+
+# Đồng bộ màn hình đăng nhập LightDM (slick-greeter) theo Sáng/Tối.
+# Cần xác nhận quyền qua hộp thoại pkexec; từ chối/thất bại chỉ cảnh báo, không gãy script.
+sync_lightdm() {
+  local mode="$1" gtk="$2" icon="$3" conf="/etc/lightdm/slick-greeter.conf" bg
+  [ -f "$conf" ] || return 0
+  command -v pkexec >/dev/null 2>&1 || return 0
+  if [ "$mode" = "dark" ]; then bg="#16171b"; else bg="#f3f3f3"; fi
+  if pkexec sed -i \
+       -e "s/^theme-name=.*/theme-name=${gtk}/" \
+       -e "s/^icon-theme-name=.*/icon-theme-name=${icon}/" \
+       -e "s/^background-color=.*/background-color=${bg}/" \
+       "$conf" >/dev/null 2>&1; then
+    say "Đã đồng bộ màn hình đăng nhập LightDM (theme + icon + màu nền ${mode})."
+  else
+    warn "Chưa đồng bộ được LightDM (hủy hộp thoại pkexec?) — màn hình đăng nhập giữ nguyên."
+  fi
+}
 
 set_theme_key() {
   # Ghi 1 khóa xfconf nếu tiến trình xfconfd đang chạy; nếu không, sửa trực tiếp XML.
@@ -153,11 +180,15 @@ PY
 }
 
 apply_mode() {
-  local mode="$1" gtk icon wm
+  local mode="$1" gtk icon wm scheme prefer_dark
   if [ "$mode" = "dark" ]; then
-    gtk="BytwX-Fluent-Dark"; icon="Fluent-dark"; wm="BytwX-Fluent-Dark"
+    gtk="BytwX-Fluent-Dark"; wm="BytwX-Fluent-Dark"
+    scheme="prefer-dark"; prefer_dark="true"
+    # Icon tối: Win11-dark trước (bộ mặc định của BytwX), Fluent-dark làm dự phòng
+    icon="$(pick_icon_theme "Win11-dark" "Fluent-dark")" \
+      || die "Không thấy bộ icon tối (Win11-dark / Fluent-dark) trong /usr/share/icons."
   else
-    icon="Fluent"
+    scheme="prefer-light"; prefer_dark="false"
     # Theme sáng của Fluent có tên "Fluent" (bản light mặc định) hoặc "Fluent-Light" tùy phiên bản build
     if   has_dir "BytwX-Fluent-Light"; then gtk="BytwX-Fluent-Light"; wm="BytwX-Fluent-Light"
     elif has_dir "Fluent-Light";       then gtk="Fluent-Light";       wm="Fluent-Light"
@@ -165,13 +196,19 @@ apply_mode() {
     else
       die "Chưa có theme sáng Fluent (chỉ mới build bản tối). Hãy giữ 'dark' hoặc cài thêm gói theme sáng."
     fi
+    # Icon sáng: Win11 trước (bộ mặc định của BytwX), Fluent làm dự phòng
+    icon="$(pick_icon_theme "Win11" "Fluent")" \
+      || die "Không thấy bộ icon sáng (Win11 / Fluent) trong /usr/share/icons."
   fi
-  has_dir "$gtk" || die "Không thấy theme '$gtk' trong /usr/share/themes — chạy lại 'bytwx-layout dark' sau khi cài gói theme."
+  has_dir "$gtk" || die "Không thấy theme '$gtk' trong /usr/share/themes — chạy lại 'bytwx-layout ${mode}' sau khi cài gói theme."
   [ -d "/usr/share/icons/$icon" ] || die "Không thấy bộ icon '$icon' trong /usr/share/icons."
   set_theme_key xsettings /Net/ThemeName "$gtk"
   set_theme_key xsettings /Net/IconThemeName "$icon"
   set_theme_key xfwm4 /general/theme "$wm"
   set_theme_key xsettings /Gtk/CursorThemeName "Bibata-Modern-Ice"
+  # Đồng bộ màu hệ thống: libadwaita/GTK4 đọc color-scheme (qua portal), GTK3 đọc ApplicationPreferDarkTheme
+  set_theme_key xsettings /Net/ColorScheme "$scheme"
+  set_theme_key xsettings /Gtk/ApplicationPreferDarkTheme "$prefer_dark"
   # GTK4/libadwaita đọc symlink trong ~/.config/gtk-4.0 (customize.sh tạo sẵn cho /etc/skel).
   local g4="$HOME/.config/gtk-4.0" src4="/usr/share/themes/$gtk/gtk-4.0"
   if [ -d "$src4" ]; then
@@ -188,7 +225,8 @@ apply_mode() {
   mkdir -p "$HOME/.config/bytwx"
   printf '%s\n' "$mode" > "$HOME/.config/bytwx/theme.mode"
   panel_bg "$mode"
-  say "Đã đổi giao diện sang: $mode (GTK=$gtk, icon=$icon, xfwm4=$wm, taskbar + logo + Flatpak đồng bộ)."
+  sync_lightdm "$mode" "$gtk" "$icon"
+  say "Đã đổi giao diện sang: $mode (GTK=$gtk, icon=$icon, xfwm4=$wm, color-scheme=$scheme, taskbar + logo + Flatpak + LightDM đồng bộ)."
 }
 
 [ $# -ge 1 ] || { sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 0; }

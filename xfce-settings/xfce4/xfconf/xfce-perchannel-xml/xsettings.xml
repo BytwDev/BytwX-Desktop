@@ -1,14 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- BytwX 0.2 — theme GTK Fluent Dark + icon Fluent-dark (kiểu Windows 11), font Be Vietnam Pro,
+<!-- BytwX 0.2 — mặc định LIGHT MODE: theme GTK BytwX-Fluent-Light + icon Win11 (bản sáng,
+     kèm Fluent làm dự phòng), color-scheme prefer-light, font Be Vietnam Pro,
      font terminal JetBrains Mono, con trỏ Bibata-Modern-Ice (gói bibata-cursor-theme, GPL-3.0),
      nút cửa sổ thu nhỏ/phóng to/đóng bên phải.
      LƯU Ý: customize.sh KIỂM TRA từng theme/icon/cursor/font có thật trong rootfs; thiếu mục nào
      thì thay bằng phương án dự phòng VÀ in cảnh báo rõ ràng (không im lặng quay về Adwaita).
-     Đổi sáng/tối: bytwx-layout light | bytwx-layout dark (đổi ThemeName/IconThemeName ở đây). -->
+     Đổi sáng/tối: bytwx-layout light | bytwx-layout dark (đổi ThemeName/IconThemeName/
+     ColorScheme/ApplicationPreferDarkTheme ở đây + đồng bộ LightDM). -->
 <channel name="xsettings" version="1.0">
   <property name="Net" type="empty">
-    <property name="ThemeName" type="string" value="BytwX-Fluent-Dark"/>
-    <property name="IconThemeName" type="string" value="Fluent-dark"/>
+    <property name="ThemeName" type="string" value="BytwX-Fluent-Light"/>
+    <property name="IconThemeName" type="string" value="Win11"/>
+    <property name="ColorScheme" type="string" value="prefer-light"/>
     <property name="EnableEventSounds" type="bool" value="false"/>
     <property name="EnableInputFeedbackSounds" type="bool" value="false"/>
   </property>
@@ -17,6 +20,7 @@
     <property name="MonospaceFontName" type="string" value="JetBrains Mono 10"/>
     <property name="CursorThemeName" type="string" value="Bibata-Modern-Ice"/>
     <property name="CursorThemeSize" type="int" value="24"/>
+    <property name="ApplicationPreferDarkTheme" type="bool" value="false"/>
     <property name="EnableAnimations" type="bool" value="true"/>
     <property name="DecorationLayout" type="string" value="menu:minimize,maximize,close"/>
     <property name="DialogsUseHeader" type="bool" value="true"/>
