@@ -43,7 +43,7 @@ BytwX-Desktop/
 |---|---|---|
 | Theme GTK + xfwm4 | `vinceliuice/Fluent-gtk-theme` → `install.sh -n Fluent -c dark light -s standard` | `Fluent-Dark`, `Fluent-Light` + symlink `BytwX-Fluent-Dark`, `BytwX-Fluent-Light` |
 | Icon | `vinceliuice/Fluent-icon-theme` → `install.sh standard` (bỏ `Fluent-light` cho gọn) | `Fluent-dark` (mặc định), `Fluent` (bản sáng) |
-| Font | Gói APT `fonts-inter`, `fonts-jetbrains-mono`, `fonts-noto-color-emoji` | Inter 10 / JetBrains Mono 10 |
+| Font | Gói APT `fonts-be-vietnam-pro`, `fonts-jetbrains-mono`, `fonts-noto-color-emoji` | Be Vietnam Pro 10 / JetBrains Mono 10 |
 | GTK4 / libadwaita | `customize.sh` tạo symlink `~/.config/gtk-4.0/{assets,gtk.css,gtk-dark.css}` | trỏ tới `gtk-4.0/` của theme |
 
 - Không dùng cờ `-l/--libadwaita` của `Fluent-gtk-theme` (cờ đó chỉ ghi vào `$HOME` lúc build); `BytwX-OS/scripts/customize.sh` tự tạo symlink cho `/etc/skel` và mọi home.
