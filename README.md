@@ -14,7 +14,7 @@ BytwX-Desktop/
 │       │   ├── xfce4-panel.xml            # = layouts/win11.xml (taskbar dưới 44px, icon-only)
 │       │   ├── xfce4-desktop.xml          # nền bytwx-wallpaper.png (Zoomed, monitor0..3)
 │       │   ├── xfwm4.xml                  # theme BytwX-Fluent-Dark, nút O|HMC, compositor bật
-│       │   ├── xsettings.xml              # BytwX-Fluent-Dark · Fluent-dark · Bibata-Modern-Ice · Inter 10
+│       │   ├── xsettings.xml              # BytwX-Fluent-Dark · Fluent-dark · Bibata-Modern-Ice · Be Vietnam Pro 10
 │       │   ├── xfce4-keyboard-shortcuts.xml
 │       │   └── xfce4-notifyd.xml          # thông báo BytwX (tối, 6 giây, icon 48)
 │       ├── panel/launcher-3/              # 9 .desktop pin sẵn trên taskbar (browser, files, terminal, ...)
