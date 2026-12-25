@@ -18,7 +18,7 @@ BytwX-Desktop/
 ## Giao diện
 
 - Theme: `BytwX-Fluent-Dark` / `BytwX-Fluent-Light` (build từ Fluent-gtk-theme khi build ISO).
-- Icon: `Fluent-dark` / `Fluent`. Con trỏ: `Bibata-Modern-Ice` (gói `bibata-cursor-theme`, GPL-3.0).
+- Icon mặc định: `Win11` / `Win11-dark` (Win11-icon-theme, GPL-3.0) — `Fluent` / `Fluent-dark` làm dự phòng. Con trỏ: `Bibata-Modern-Ice` (có sẵn trong gói `mint-cursor-themes` của ISO Mint 27 — KHÔNG cài `bibata-cursor-theme` vì xung đột file).
 - Font: **Be Vietnam Pro** 10 (tiêu đề cửa sổ Bold 10), terminal giữ **JetBrains Mono**.
 - Đổi Sáng/Tối: `bytwx-layout dark` hoặc `bytwx-layout light`.
 

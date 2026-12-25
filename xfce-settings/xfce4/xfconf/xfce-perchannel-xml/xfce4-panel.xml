@@ -30,8 +30,8 @@
       </property>
       <property name="plugin-ids" type="array">
         <value type="int" value="9"/>
-        <value type="int" value="1"/>
         <value type="int" value="2"/>
+        <value type="int" value="1"/>
         <value type="int" value="3"/>
         <value type="int" value="4"/>
         <value type="int" value="5"/>
@@ -66,7 +66,6 @@
         <value type="string" value="xed.desktop"/>
         <value type="string" value="bytwx-center.desktop"/>
         <value type="string" value="bytwx-security.desktop"/>
-        <value type="string" value="mintwelcome.desktop"/>
         <value type="string" value="xfce4-settings-manager.desktop"/>
         <value type="string" value="bytwx-wifi-qr.desktop"/>
         <value type="string" value="bytwx-shortcuts.desktop"/>
