@@ -205,7 +205,16 @@ apply_mode() {
   set_theme_key xsettings /Net/ThemeName "$gtk"
   set_theme_key xsettings /Net/IconThemeName "$icon"
   set_theme_key xfwm4 /general/theme "$wm"
-  set_theme_key xsettings /Gtk/CursorThemeName "Bibata-Modern-Ice"
+  # Con trỏ theo CHẾ ĐỘ: BytwX-White cho Sáng, BytwX-Black cho Tối — fallback Bibata.
+  # (trước đây cứng 'Bibata-Modern-Ice' cho cả 2 mode → đổi Sáng/Tối làm mất chuột BytwX)
+  local cursor
+  if [ "$mode" = "dark" ]; then
+    cursor="$(pick_icon_theme "BytwX-Black" "Bibata-Modern-Ice")" || cursor=""
+  else
+    cursor="$(pick_icon_theme "BytwX-White" "Bibata-Modern-Ice")" || cursor=""
+  fi
+  [ -n "$cursor" ] || cursor="$(pick_icon_theme "BytwX-White" "BytwX-Black" "Bibata-Modern-Ice")" || cursor="Bibata-Modern-Ice"
+  set_theme_key xsettings /Gtk/CursorThemeName "$cursor"
   # Đồng bộ màu hệ thống: libadwaita/GTK4 đọc color-scheme (qua portal), GTK3 đọc ApplicationPreferDarkTheme
   set_theme_key xsettings /Net/ColorScheme "$scheme"
   set_theme_key xsettings /Gtk/ApplicationPreferDarkTheme "$prefer_dark"
