@@ -26,8 +26,13 @@ BytwX-Desktop/
 
 - Sửa cấu hình ở đây rồi commit — `BytwX-OS/scripts/build.sh` chép toàn bộ vào rootfs khi build ISO.
 - Chỉ dùng ảnh/icon có giấy phép hợp lệ hoặc tự tạo.
-- Kiểm tra XML sau khi sửa:
+- CI kiểm tra: `bash -n`, XML parse, **ngữ nghĩa panel** (mỗi ID trong `plugin-ids` phải có
+  đúng 1 khai báo `plugin-N`; cấm `mintwelcome` trong favorites), `py_compile` scripts/,
+  theme con trỏ tồn tại, và gitleaks.
+- Kiểm tra nhanh trước khi commit:
 
 ```bash
-python3 -c "import xml.etree.ElementTree as ET; ET.parse('xfce-settings/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml')"
+bash -n scripts/*
+python3 scripts/check-panel-xml.py layouts/*.xml
+python3 -m py_compile scripts/*.py
 ```
