@@ -34,6 +34,16 @@ jobs:
           [ "$FAIL" = "0" ] || exit 1
           echo "bash -n OK"
 
+      - name: py_compile các script Python trong scripts/
+        run: |
+          set -euo pipefail
+          FAIL=0
+          while IFS= read -r -d '' f; do
+            python3 -m py_compile "$f" || { echo "::error::py_compile FAIL: $f"; FAIL=1; }
+          done < <(find scripts -name '*.py' -type f -print0 2>/dev/null)
+          [ "$FAIL" = "0" ] || exit 1
+          echo "py_compile OK"
+
       - name: XML parse mọi cấu hình XFCE + layouts
         run: |
           set -euo pipefail
@@ -61,6 +71,8 @@ jobs:
             configs/picom/smooth.conf configs/picom/blur.conf \
             configs/bytwx-palette.css configs/bytwx-palette-light.css \
             branding/logo/bytwx-logo-white-256.png icons/hicolor/256x256/apps/bytwx-logo-white.png \
+            icons/BytwX-White/cursors/left_ptr icons/BytwX-White/cursors/watch \
+            icons/BytwX-White/index.theme icons/BytwX-Black/cursors/left_ptr \
             skel/Desktop/cai-dat-bytwx.desktop skel/Desktop/may-tinh-nay.desktop \
             skel/Desktop-live/cai-dat-len-may.desktop \
             xfce-settings/xfce4/panel/launcher-3/firefox.desktop \
@@ -71,11 +83,16 @@ jobs:
             lightdm/slick-greeter.conf; do
             [ -s "$f" ] || { echo "::error::Thiếu tài nguyên bắt buộc: $f"; FAIL=1; }
           done
-          # KHÔNG đóng gói lại cursor Concept 3 (giấy phép cấm phân phối lại) — dùng Bibata qua APT
+          # KHÔNG đặt thư mục cursors/ cấp root (tránh gói con trỏ lạ có bản quyền);
+          # theme chuột của BytwX đặt đúng chỗ: icons/BytwX-White và icons/BytwX-Black
           if [ -d cursors ]; then
-            echo "::error::Thư mục cursors/ không được chứa gói con trỏ có bản quyền (dùng bibata-cursor-theme)"
+            echo "::error::Thư mục cursors/ cấp root không được dùng — theme chuột đặt ở icons/BytwX-White|Black"
             FAIL=1
           fi
+          for d in icons/BytwX-White icons/BytwX-Black; do
+            [ -f "$d/index.theme" ] && [ -f "$d/cursors/left_ptr" ] || {
+              echo "::error::Thiếu theme con trỏ $d (index.theme + cursors/left_ptr)"; FAIL=1; }
+          done
           # Không được còn tên launcher giả kiểu cũ
           for old in browser filemanager terminal editor media settings; do
             [ ! -e "xfce-settings/xfce4/panel/launcher-3/$old.desktop" ] \
