@@ -70,6 +70,15 @@ headerbar, .titlebar:not(headerbar) {
 .sidebar row:hover, placessidebar row:hover, .navigation-sidebar row:hover, treeview.view:hover {
   background-color: rgba(255, 255, 255, 0.05);
 }
+/* Accessibility: focus ring bằng accent khi điều hướng bàn phím (Tab) */
+button:focus, entry:focus, checkbutton:focus, radio:focus, switch:focus, combobox:focus,
+notebook tab:focus, row:focus, treeview:focus, iconview:focus, textview:focus {
+  outline: 2px solid rgba(96, 205, 255, 0.55);
+  outline-offset: -2px;
+}
+scrollbar { min-width: 8px; }
+scrollbar slider { background-color: rgba(255, 255, 255, 0.30); border-radius: 4px; }
+scrollbar:not(:hover):not(.dragging) slider { background-color: rgba(255, 255, 255, 0.16); }
 .sidebar row:selected, placessidebar row:selected, .navigation-sidebar row:selected,
 stacksidebar row:selected {
   background-color: rgba(96, 205, 255, 0.14);
