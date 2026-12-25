@@ -52,28 +52,10 @@ jobs:
             python3 -c "import xml.etree.ElementTree as ET, sys; ET.parse(sys.argv[1])" "$f" \
               || { echo "::error::XML FAIL: $f"; FAIL=1; }
           done < <(find xfce-settings layouts -name '*.xml' -type f -print0 2>/dev/null)
-          # Ngữ nghĩa layout: mỗi ID trong plugin-ids phải có ĐÚNG 1 khai báo plugin-N và ngược lại
-          # (giá trị nằm ở attribute value=, không phải text); favorites cấm còn mintwelcome.
+          # Ngữ nghĩa layout (plugin-ids ↔ khai báo, cấm mintwelcome) — script riêng
+          # vì heredoc lồng trong run:| của YAML dễ gãy cú pháp (đã gây CI đỏ 1 lần).
           while IFS= read -r -d '' f; do
-            python3 - "$f" <<'PYSEM' || { echo "::error::Semantic FAIL: $f"; FAIL=1; }
-            import sys, xml.etree.ElementTree as ET
-            root = ET.parse(sys.argv[1]).getroot()
-            pid = next((p for p in root.iter("property") if p.get("name") == "plugin-ids"), None)
-            ids = [v.get("value") for v in pid.findall("value")] if pid is not None else []
-            declared = [p.get("name") for p in root.iter("property")
-                        if (p.get("name") or "").startswith("plugin-") and (p.get("type") or "") == "string"]
-            bad = [i for i in ids if f"plugin-{i}" not in declared]
-            if bad:
-                print(f"plugin-ids chứa nhưng không khai báo: {bad}"); sys.exit(1)
-            dup = {n for n in declared if declared.count(n) > 1}
-            if dup:
-                print(f"khai báo plugin trùng lặp: {sorted(dup)}"); sys.exit(1)
-            orphan = [n for n in declared if n.split("-")[-1] not in ids]
-            if orphan:
-                print(f"khai báo plugin không có trong plugin-ids: {sorted(orphan)}"); sys.exit(1)
-            if any(v.get("value") == "mintwelcome.desktop" for v in root.iter("value")):
-                print("favorites vẫn còn mintwelcome.desktop — đã gỡ khỏi bộ BytwX"); sys.exit(1)
-PYSEM
+            python3 scripts/check-panel-xml.py "$f" || FAIL=1
           done < <(find layouts -name '*.xml' -type f -print0 2>/dev/null)
           [ "$FAIL" = "0" ] || exit 1
           echo "XML + ngữ nghĩa panel OK"
