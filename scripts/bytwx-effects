@@ -40,6 +40,18 @@ read_preset() {
 
 save_preset() { mkdir -p "$(dirname "$PRESET_FILE")"; printf '%s\n' "$1" > "$PRESET_FILE"; }
 
+in_vm() {
+  # Máy ảo: systemd-detect-virt trả về oracle (VirtualBox) / kvm (KVM, QEMU) / vmware /
+  # microsoft (Hyper-V) / xen. picom phụ thuộc GPU — trong VM thường giật nên không TỰ bật.
+  command -v systemd-detect-virt >/dev/null 2>&1 || return 1
+  local v
+  v="$(systemd-detect-virt 2>/dev/null || true)"
+  case "$v" in
+    oracle|kvm|vmware|microsoft|xen) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
 picom_major() {
   # In số phiên bản chính của picom (vd "v12.5" -> 12); lỗi -> in 0
   local v
@@ -179,6 +191,12 @@ case "$ARG" in
     ;;
   start-bg)
     # Autostart: chỉ chạy khi preset là smooth/blur và có picom.
+    # Trong máy ảo KHÔNG tự bật picom (tốn GPU, dễ giật) — giữ compositor xfwm4.
+    # Muốn chủ động bật trong VM: BYTWX_EFFECTS_ALLOW_VM=1 hoặc chạy tay 'bytwx-effects smooth'.
+    if in_vm && [ "${BYTWX_EFFECTS_ALLOW_VM:-0}" != "1" ]; then
+      compositor_on
+      exit 0
+    fi
     local_preset="$(read_preset)"
     command -v picom >/dev/null 2>&1 || { compositor_on; exit 0; }
     has_display || exit 0

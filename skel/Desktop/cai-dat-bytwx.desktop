@@ -2,7 +2,7 @@
 Version=1.0
 Type=Application
 Name=Cài đặt BytwX
-Name[en]=BytwX Settings
+Name[en]=Install BytwX
 Comment=Trung tâm cài đặt BytwX: hệ thống, giao diện, ứng dụng, cập nhật, an toàn & khôi phục
 Exec=bytwx-center
 Icon=bytwx-logo

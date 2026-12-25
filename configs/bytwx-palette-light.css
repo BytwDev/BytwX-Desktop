@@ -52,7 +52,10 @@ headerbar, .titlebar:not(headerbar) {
   background-color: rgba(0, 103, 192, 0.12); color: #1a1a1a; box-shadow: inset 3px 0 0 #0067c0;
 }
 .view, treeview.view, iconview, textview text { background-color: #ffffff; color: #1a1a1a; }
-treeview.view:selected, iconview:selected, .view:selected { background-color: #0067c0; color: #ffffff; }
+/* Chọn dòng kiểu Fluent: nền xanh nhạt mềm + chữ tối (dễ mắt trong Thunar, đồng bộ sidebar) */
+treeview.view:selected, iconview:selected, .view:selected {
+  background-color: rgba(0, 103, 192, 0.12); color: #004a8c;
+}
 button { border-radius: 6px; transition: all 120ms ease-out; }
 button:not(.flat):not(.suggested-action):not(.destructive-action):not(.titlebutton) {
   background-image: none; background-color: #ffffff; color: #1a1a1a;

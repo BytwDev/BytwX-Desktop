@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- BytwX 0.2 — Bố cục "win11": Start + icon ở giữa, systray + đồng hồ + Show desktop bên phải (kiểu Windows 11).
      Nền taskbar #16171b (rgba 0.086/0.090/0.106, độ mờ 94%), cao 44 px.
-     [ giãn ] [ Start (Whisker, logo trắng) ] [ app ghim ] [ tasklist chỉ icon ] [ giãn ] [ systray ] [ đồng hồ 2 dòng ] [ Show desktop ]
+     [ Widgets ] [ giãn ] [ Start (Whisker, lưới icon) ] [ app ghim ] [ tasklist chỉ icon ] [ giãn ] [ systray ] [ đồng hồ 2 dòng ] [ Show desktop ]
+     — Thứ tự plugin-ids: 9, 2, 1, 3, 4, 5, 6, 7, 8 — separator giãn (plugin-2) ĐẨY cụm
+       Start + ghim + tasklist vào GIỮA thanh (kiểu Win 11); Widgets ở góc trái riêng,
+       không đứng sát nút Start (tránh 2 icon lục giác cạnh nhau).
      — App ghim dùng ĐÚNG tên .desktop thật (firefox.desktop, thunar.desktop, xfce4-terminal.desktop,
        xed.desktop, bytwx-center.desktop, bytwx-update.desktop, bytwx-security.desktop,
        xfce4-settings-manager.desktop); bản copy nằm trong ~/.config/xfce4/panel/launcher-3/
@@ -30,8 +33,8 @@
       </property>
       <property name="plugin-ids" type="array">
         <value type="int" value="9"/>
-        <value type="int" value="1"/>
         <value type="int" value="2"/>
+        <value type="int" value="1"/>
         <value type="int" value="3"/>
         <value type="int" value="4"/>
         <value type="int" value="5"/>
@@ -66,7 +69,6 @@
         <value type="string" value="xed.desktop"/>
         <value type="string" value="bytwx-center.desktop"/>
         <value type="string" value="bytwx-security.desktop"/>
-        <value type="string" value="mintwelcome.desktop"/>
         <value type="string" value="xfce4-settings-manager.desktop"/>
         <value type="string" value="bytwx-wifi-qr.desktop"/>
         <value type="string" value="bytwx-shortcuts.desktop"/>
