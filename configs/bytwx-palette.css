@@ -211,7 +211,8 @@ frame > border, .frame { border-color: rgba(255, 255, 255, 0.065); border-radius
 .bx-log { font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 9pt; }
 .bx-search { border-radius: 6px; }
 
-/* Thanh chỉ báo cửa sổ đang mở trên taskbar kiểu Win 11 (màu accent) */
+/* Thanh chỉ báo cửa sổ đang mở trên taskbar kiểu Win 11 — #68C9FF theo tham số
+   người dùng thật (r/xfce Windows 11 panel): Active #68C9FF · Inactive #1A5FB4 */
 .xfce4-panel button:checked, .tasklist button:checked {
-  box-shadow: inset 0 -2px 0 #60cdff;
+  box-shadow: inset 0 -2px 0 #68C9FF;
 }

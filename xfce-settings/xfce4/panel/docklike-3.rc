@@ -1,13 +1,19 @@
 # BytwX 0.2 — cấu hình xfce4-docklike-plugin cho plugin-3 (bố cục win11-docklike).
 # App ghim (desktop ID, phân tách bằng ';') + kích thước icon 32px cho vừa taskbar 44px.
+# Chỉ báo: gạch chân (indicatorStyle=0 = STYLE_BARS) kiểu Windows 11 —
+#   màu lấy từ bài chia sẻ của người dùng thật (r/xfce — Windows 11 panel):
+#   Active #68C9FF (xanh sáng Fluent) · Inactive #1A5FB4 (xanh đậm) · bật preview thumbnail.
 # Chỉ có tác dụng khi gói xfce4-docklike-plugin được cài; nếu không, BytwX dùng tasklist icon-only.
 [user]
 pinned=firefox.desktop;thunar.desktop;xfce4-terminal.desktop;xed.desktop;celluloid.desktop;bytwx-center.desktop;bytwx-security.desktop;xfce4-settings-manager.desktop;
 iconSize=32
 indicatorStyle=0
-indicatorColorFromTheme=true
+indicatorColorFromTheme=false
+indicatorColor=#68C9FF
+inactiveColor=#1A5FB4
 indicatorOrientation=0
-showPreviews=false
+showPreviews=true
+showWindowCount=false
 middleButtonBehavior=1
 onlyDisplayScreen=true
 onlyDisplayVisible=false
