@@ -4,3 +4,7 @@ vendor/
 # File tạm
 *.log
 work/
+
+# File tạm compile Python
+__pycache__/
+*.pyc
