@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- BytwX 0.2 — Bố cục "traditional": panel trên cùng kiểu Linux Mint XFCE gốc (cao 34 px).
+<!-- BytwX 0.2 — Bố cục "traditional": panel trên cùng kiểu XFCE gốc (cao 34 px).
      [ Whisker ] [ app ghim ] [ tasklist có tên cửa sổ ] [ giãn ] [ pager 1-2-3-4 ] [ systray ] [ đồng hồ ]
      App ghim dùng đúng tên .desktop thật (launcher-3). Chọn bằng: bytwx-layout traditional -->
 <channel name="xfce4-panel" version="1.0">
