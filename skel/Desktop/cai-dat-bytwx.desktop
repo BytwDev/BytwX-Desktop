@@ -5,6 +5,6 @@ Name=Cài đặt BytwX
 Name[en]=Install BytwX
 Comment=Trung tâm cài đặt BytwX: hệ thống, giao diện, ứng dụng, cập nhật, an toàn & khôi phục
 Exec=bytwx-center
-Icon=bytwx-logo
+Icon=preferences-system
 Terminal=false
 StartupNotify=true
