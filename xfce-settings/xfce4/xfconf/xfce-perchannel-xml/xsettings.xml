@@ -10,7 +10,7 @@
 <channel name="xsettings" version="1.0">
   <property name="Net" type="empty">
     <property name="ThemeName" type="string" value="BytwX-Fluent-Light"/>
-    <property name="IconThemeName" type="string" value="Win11"/>
+    <property name="IconThemeName" type="string" value="BytwX"/>
     <property name="ColorScheme" type="string" value="prefer-light"/>
     <property name="EnableEventSounds" type="bool" value="false"/>
     <property name="EnableInputFeedbackSounds" type="bool" value="false"/>

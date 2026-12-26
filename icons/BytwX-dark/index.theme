@@ -1,0 +1,11 @@
+[Icon Theme]
+Name=BytwX-dark
+Comment=BytwX icon overlay (dark) — Inherits Win11-dark làm nền chính
+Inherits=Win11-dark,hicolor
+Directories=scalable/apps
+
+[scalable/apps]
+Size=48
+MinSize=16
+MaxSize=512
+Type=Scalable

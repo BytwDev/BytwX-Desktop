@@ -185,8 +185,8 @@ apply_mode() {
     gtk="BytwX-Fluent-Dark"; wm="BytwX-Fluent-Dark"
     scheme="prefer-dark"; prefer_dark="true"
     # Icon tối: Win11-dark trước (bộ mặc định của BytwX), Fluent-dark làm dự phòng
-    icon="$(pick_icon_theme "Win11-dark" "Fluent-dark")" \
-      || die "Không thấy bộ icon tối (Win11-dark / Fluent-dark) trong /usr/share/icons."
+    icon="$(pick_icon_theme "BytwX-dark" "Win11-dark" "Fluent-dark")" \
+      || die "Không thấy bộ icon tối (BytwX-dark / Win11-dark / Fluent-dark) trong /usr/share/icons."
   else
     scheme="prefer-light"; prefer_dark="false"
     # Theme sáng của Fluent có tên "Fluent" (bản light mặc định) hoặc "Fluent-Light" tùy phiên bản build
@@ -197,8 +197,8 @@ apply_mode() {
       die "Chưa có theme sáng Fluent (chỉ mới build bản tối). Hãy giữ 'dark' hoặc cài thêm gói theme sáng."
     fi
     # Icon sáng: Win11 trước (bộ mặc định của BytwX), Fluent làm dự phòng
-    icon="$(pick_icon_theme "Win11" "Fluent")" \
-      || die "Không thấy bộ icon sáng (Win11 / Fluent) trong /usr/share/icons."
+    icon="$(pick_icon_theme "BytwX" "Win11" "Fluent")" \
+      || die "Không thấy bộ icon sáng (BytwX / Win11 / Fluent) trong /usr/share/icons."
   fi
   has_dir "$gtk" || die "Không thấy theme '$gtk' trong /usr/share/themes — chạy lại 'bytwx-layout ${mode}' sau khi cài gói theme."
   [ -d "/usr/share/icons/$icon" ] || die "Không thấy bộ icon '$icon' trong /usr/share/icons."

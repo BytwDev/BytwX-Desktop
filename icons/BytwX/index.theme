@@ -1,0 +1,11 @@
+[Icon Theme]
+Name=BytwX
+Comment=BytwX icon overlay — badge app icons (Inherits Win11 làm nền chính)
+Inherits=Win11,hicolor
+Directories=scalable/apps
+
+[scalable/apps]
+Size=48
+MinSize=16
+MaxSize=512
+Type=Scalable
