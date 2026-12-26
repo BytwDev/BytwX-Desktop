@@ -19,18 +19,36 @@
 | Logo thương hiệu | `branding/logo/bytwx-logo*` (đen/trắng) + `distributor-logo` + `start-here` | 1 logo 6 thanh lục giác, 2 bản màu |
 | Fallback | `hicolor` (có bản copy bytwx-* để fallback đúng cả khi đổi theme) | Chuẩn Freedesktop |
 
-## 2. Coverage đo được tại commit ghim (31 tên icon đang dùng)
+## 2. Coverage đoược bằng GTK-style lookup tại commit ghim
 
-| Kết quả | Số lượng | Chi tiết |
+> Phương pháp: mô phỏng đúng gtk_icon_theme_lookup_icon() — đọc Directories= từ
+> index.theme, chỉ tính icon nằm trong thư mục đã khai báo, theo dõi Inherits=.
+
+| Theme | Resolved | Không resolve |
 |---|---|---|
-| Cả Win11 + Fluent đều có | **26** | firefox, system-file-manager, security-high… (danh sách đầy đủ xem script audit) |
-| Chỉ Win11 có | **3** | `system-file-manager`, `utilities-terminal`, `preferences-desktop-wallpaper` |
-| Cả hai THIẾU | **2** | `user-info`, `avatar-default` — code Center đã có fallback `system-users` (có ✓) |
+| **Win11** (ghim a5b460a4) | **29/33** | live-installer¹ · user-info² · avatar-default² · network-wireless-symbolic³ |
+| **Fluent** (ghim c8a244f5) | **28/33** | system-file-manager · utilities-terminal · user-info² · avatar-default² · preferences-desktop-wallpaper |
 
-**Quyết định theme nền**: **giữ Win11** — coverage 29/31, style Windows 11 phù hợp định
-hướng BytwX; Fluent (26/31) làm dự phòng trong chuỗi fallback của `bytwx-layout`.
-Không thay theme nền vì 1 nhóm icon — không phát hiện icon iOS/mobile từ nguồn
-(2 repo đều là icon desktop-style; các icon nghi ngờ đánh dấu REVIEW-VM bên dưới).
+> 1: Icon của gói live-installer — đi kèm gói APT tại runtime, không cần trong icon theme
+> 2: Code Center có fallback system-users — **resolve được trên cả 2 theme**
+> 3: Có trong Fluent — bytwx-layout fallback chain sẽ resolve
+
+**Kết luận**: Win11 resolve **29/33** — đủ cho BytwX; 4 icon thiếu có fallback rõ ràng. **Giữ Win11 làm theme nền.**
+
+### system-users fallback
+
+| Theme | system-users | system-users-symbolic |
+|---|---|---|
+| Win11 | ✓ actions/32 | ✓ apps/symbolic |
+| Fluent | ✓ 32/actions | ✓ symbolic/apps |
+
+**Fallback hoạt động**: Center hàng Tài khoản sẽ resolve system-users trên cả 2 theme.
+
+### 42 SVG overlay BytwX — kiểm tra render
+
+- **42/42 valid XML** (ET.parse pass), đủ viewBox, có shape
+- index.theme khai báo Directories=scalable/apps + Type=Scalable
+
 
 ## 3. Bảng ánh xạ app → icon (sau refactoring)
 
