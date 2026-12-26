@@ -1,3 +1,4 @@
 [Icon Theme]
 Name=BytwX-White
 Comment=BytwX cursor theme (chuyển từ mẫu .cur/.ani do Bytw cung cấp)
+Inherits=Bibata-Modern-Ice

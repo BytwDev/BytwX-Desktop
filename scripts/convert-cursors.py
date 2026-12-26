@@ -6,14 +6,15 @@
 
 import io
 import os
+import shutil
 import struct
 import sys
 
 from PIL import Image  # Pillow
 
 # Windows cursor name (không đuôi) -> danh sách tên X đích (tên chính đứng đầu,
-# còn lại là alias trỏ cùng dữ liệu bằng symlink ở cấp theme? Không — Xcursor
-# phân giải alias qua index.theme Inherits hoặc symlink; ta ghi SYMLINK cho alias).
+# còn lại là alias: GHI FILE THẬT copy của tên chính — symlink không đáng tin trên
+# Windows; file trùng lặp thì mọi toolkit đều đọc được).
 MAPPING = [
     ("arrow",       ["left_ptr", "arrow", "top_left_arrow", "default"]),
     ("help",        ["question_arrow", "help"]),
@@ -85,7 +86,8 @@ def parse_ani(raw: bytes):
 
 
 # ---------------------------------------------------------------- Xcursor writing
-XCURSOR_MAGIC = 0x58637273          # "Xcur"
+# Magic phải là ASCII "Xcur" (58 63 75 72) trên đĩa — libXcursor từ chối mọi giá trị khác.
+XCURSOR_MAGIC = b"Xcur"
 TOC_IMAGE = 0xFFFD0002
 
 
@@ -106,7 +108,7 @@ def write_xcursor(path: str, frames) -> None:
         chunk += px
         chunks += chunk
         offset += len(chunk)
-    data = struct.pack("<IIII", XCURSOR_MAGIC, 16, 65536, len(frames)) + toc + chunks
+    data = struct.pack("<4sIII", XCURSOR_MAGIC, 16, 65536, len(frames)) + toc + chunks
     with open(path, "wb") as fh:
         fh.write(data)
 
@@ -154,17 +156,17 @@ def main() -> int:
             except Exception as exc:  # noqa: BLE001
                 print(f"  [!] bỏ qua {win_name}{ext}: {exc}")
             break
-    # Alias = symlink tương đối trong cùng thư mục cursors/ (mô hình chuẩn của Xcursor)
+    # Alias = file thật copy của tên chính (đáng tin trên mọi filesystem)
     for a, primary in alias_pairs:
         lpath = os.path.join(dst, a)
         if not os.path.lexists(lpath):
-            try:
-                os.symlink(primary, lpath)
-            except OSError:
-                pass
+            shutil.copyfile(os.path.join(dst, primary), lpath)
+    inherits = {"BytwX-White": "Bibata-Modern-Ice",
+                "BytwX-Black": "Bibata-Modern-Black"}.get(theme, "Adwaita")
     with open(os.path.join(icons_dir, theme, "index.theme"), "w", encoding="utf-8") as fh:
         fh.write(f"[Icon Theme]\nName={theme}\n"
-                 f"Comment=BytwX cursor theme (chuyển từ mẫu .cur/.ani do Bytw cung cấp)\n")
+                 f"Comment=BytwX cursor theme (chuyển từ mẫu .cur/.ani do Bytw cung cấp)\n"
+                 f"Inherits={inherits}\n")
     print(f"Xong: {dst}")
     return 0
 
